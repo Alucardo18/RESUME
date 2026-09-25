@@ -575,8 +575,162 @@
     .workflow-card:hover { border-color: var(--main-accent); background: white; transform: translateY(-2px); }
 
     .workflow-icon { font-size: 1.2rem; margin-bottom: 6px; }
-    .workflow-title { font-size: 0.75rem; font-weight: 700; color: var(--main-text); }
-    .workflow-desc { font-size: 0.65rem; color: var(--main-text-muted); line-height: 1.3; margin-top: 4px; }
+    /* --- AI Quality Engineering Stack --- */
+    .ai-distinction-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+    }
+
+    .ai-distinction-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+    }
+
+    .ai-distinction-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ai-distinction-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-distinction-badge {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.62rem;
+      color: #38bdf8;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .ai-distinction-text {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .ai-distinction-text strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .ai-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .ai-stack-card {
+      background: #ffffff;
+      border: 1px solid var(--section-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ai-stack-card:hover {
+      border-color: var(--sidebar-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.12);
+    }
+
+    .ai-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ai-card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .ai-card-title-group {
+      flex: 1;
+    }
+
+    .ai-card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--main-text);
+      line-height: 1.25;
+    }
+
+    .ai-card-subtitle {
+      font-size: 0.65rem;
+      color: var(--main-accent-dark);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    .ai-card-desc {
+      font-size: 0.74rem;
+      color: var(--main-text-muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .ai-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ai-pill {
+      font-size: 0.62rem;
+      padding: 2px 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .ai-pill.accent {
+      background: rgba(14, 165, 233, 0.08);
+      border-color: rgba(14, 165, 233, 0.25);
+      color: #0369a1;
+      font-weight: 600;
+    }
 
     /* --- Horizontal Timeline --- */
     .timeline-h-container {
@@ -882,6 +1036,7 @@
     @media (max-width: 800px) {
       .cv-page { grid-template-columns: 1fr; margin: 0; border-radius: 0; }
       .sidebar { border-right: none; }
+      .ai-stack-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -898,8 +1053,8 @@
           <img src="profile_photo.jpg" alt="Emmanuel Gonzalez L.">
         </div>
         <div class="sidebar-name">Emmanuel<br>Gonzalez L.</div>
-        <div class="sidebar-title">Senior QA Automation Engineer</div>
-        <div class="sidebar-tagline">Quality Architect · SDET · US Tourist Visa Holder</div>
+        <div class="sidebar-title">Senior QA Automation Engineer & SDET</div>
+        <div class="sidebar-tagline">AI Quality Architect · 10+ Years Enterprise QA · US Visa</div>
         <div class="download-container">
           <a href="Emmanuel_Gonzalez_Antigravity_CV.pdf" class="btn-download" download>
             <span>📄</span> Download PDF Version
@@ -926,6 +1081,7 @@
         <div class="skill-category">
           <div class="skill-category-name">Languages & Core</div>
           <div class="skill-tags">
+            <span class="skill-tag highlight">Python</span>
             <span class="skill-tag highlight">Java</span>
             <span class="skill-tag">SQL</span>
             <span class="skill-tag">C++</span>
@@ -936,6 +1092,7 @@
         <div class="skill-category">
           <div class="skill-category-name">Automation & Testing</div>
           <div class="skill-tags">
+            <span class="skill-tag highlight">Playwright</span>
             <span class="skill-tag highlight">Selenium</span>
             <span class="skill-tag highlight">Cucumber / BDD</span>
             <span class="skill-tag">REST API Testing</span>
@@ -947,13 +1104,17 @@
         </div>
 
         <div class="skill-category">
-          <div class="skill-category-name">AI & Emerging Tech</div>
+          <div class="skill-category-name">AI & Agentic Testing Stack</div>
           <div class="skill-tags">
-            <span class="skill-tag highlight">Agentic Programming</span>
-            <span class="skill-tag highlight">Cursor</span>
-            <span class="skill-tag highlight">Claude</span>
-            <span class="skill-tag">Codex</span>
-            <span class="skill-tag">Antigravity</span>
+            <span class="skill-tag highlight">Model Context Protocol (MCP)</span>
+            <span class="skill-tag highlight">SWARM Testing</span>
+            <span class="skill-tag highlight">Prompt Injection & Red Teaming</span>
+            <span class="skill-tag highlight">Model Orchestration</span>
+            <span class="skill-tag highlight">RAG Evaluation</span>
+            <span class="skill-tag">System 1 & Edge AI</span>
+            <span class="skill-tag">AI Test Knowledge Graphs</span>
+            <span class="skill-tag">Agentic Programming</span>
+            <span class="skill-tag">Cursor · Claude · Antigravity</span>
           </div>
         </div>
 
@@ -1025,13 +1186,13 @@
         </div>
         <div class="profile-summary">
           Result-driven <strong>Senior QA Automation Engineer & SDET</strong> with
-          <span class="profile-highlight">10+ years</span> of experience delivering high-quality software across
-          <strong>large-scale healthcare platforms and financial systems</strong>. Proven track record in architecting
-          robust BDD automation frameworks using Java, Cucumber, and Selenium, while integrating tests into CI/CD pipelines.
-          Currently pioneering <strong>AI-augmented quality engineering</strong> workflows using
-          <span class="profile-highlight">Cursor · Claude · Codex · Antigravity</span>
-          to accelerate test development and defect prediction. Passionate about shifting quality left
-          and driving engineering excellence across cross-functional teams.
+          <span class="profile-highlight">10+ years</span> of enterprise experience delivering mission-critical software across
+          <strong>large-scale healthcare platforms, financial services, and event-driven architectures (Kafka)</strong>.
+          Pioneering the evolution from deterministic test automation to <strong>AI & Agentic Quality Engineering</strong>:
+          architecting test frameworks with <span class="profile-highlight">Python · Playwright</span>, validating
+          <strong>Model Context Protocol (MCP)</strong> ecosystems, executing <strong>Multi-Agent SWARM Testing</strong>,
+          conducting <strong>Prompt Injection Red Teaming</strong>, evaluating <strong>RAG pipelines</strong>, and benchmarking
+          <strong>System 1 / Edge AI models</strong>. Bridging a decade of enterprise rigor with the next generation of AI systems.
         </div>
       </section>
 
@@ -1045,6 +1206,162 @@
           My approach centers on <strong>Shift-Left Quality</strong>: moving testing and quality verification to the earliest possible stages of the SDLC. 
           By advocating for <strong>TDD/BDD</strong> and early collaboration, I ensure that quality is a shared responsibility, not just a final phase. 
           This proactive philosophy reduces technical debt, accelerates delivery cycles, and builds <strong>inherent reliability</strong> into every feature from the first line of code.
+        </div>
+      </section>
+
+      <!-- AI & AGENTIC QUALITY ENGINEERING STACK -->
+      <section class="main-section" id="ai-quality-stack">
+        <div class="section-header">
+          <div class="section-icon violet">🤖</div>
+          <div class="section-title">AI & Agentic Quality Engineering Stack</div>
+        </div>
+
+        <!-- 10+ Years Distinction Banner -->
+        <div class="ai-distinction-banner">
+          <div class="ai-distinction-header">
+            <div class="ai-distinction-title">
+              <span>🛡️ Enterprise SDET Maturity × AI Engineering</span>
+            </div>
+            <span class="ai-distinction-badge">10+ Years Distinction</span>
+          </div>
+          <div class="ai-distinction-text">
+            <strong>Not a novice pivot, but the evolution of 10+ years in enterprise QA:</strong> We apply battle-tested software engineering rigor, deterministic quality gates, and shift-left discipline to probabilistic LLMs, autonomous agent swarms, and edge AI architectures.
+          </div>
+        </div>
+
+        <!-- AI Stack Cards Grid -->
+        <div class="ai-stack-grid">
+          <!-- Card 1: SWARM & Orchestration -->
+          <div class="ai-stack-card">
+            <div>
+              <div class="ai-card-header">
+                <div class="ai-card-icon">🐝</div>
+                <div class="ai-card-title-group">
+                  <div class="ai-card-title">Multi-Agent SWARM Testing & Orchestration</div>
+                  <div class="ai-card-subtitle">Autonomous Multi-Agent Systems</div>
+                </div>
+              </div>
+              <div class="ai-card-desc">
+                Engineering autonomous agent swarms for concurrent exploratory QA, distributed stress testing, and real-world persona simulation. Validating multi-model routing, fallback strategies, and agent consensus mechanisms.
+              </div>
+            </div>
+            <div class="ai-card-tags">
+              <span class="ai-pill accent">SWARM Testing</span>
+              <span class="ai-pill accent">Model Orchestration</span>
+              <span class="ai-pill">Multi-Agent Systems</span>
+              <span class="ai-pill">State Graphs</span>
+            </div>
+          </div>
+
+          <!-- Card 2: MCP Protocol -->
+          <div class="ai-stack-card">
+            <div>
+              <div class="ai-card-header">
+                <div class="ai-card-icon">🔌</div>
+                <div class="ai-card-title-group">
+                  <div class="ai-card-title">Model Context Protocol (MCP) Ecosystem</div>
+                  <div class="ai-card-subtitle">Tool-Calling & Schema Verification</div>
+                </div>
+              </div>
+              <div class="ai-card-desc">
+                Testing interoperability across diverse MCP servers and clients. Auditing Function/Tool-Calling execution contracts, schema conformance, parameter extraction, token budget consumption, and tool sandboxing.
+              </div>
+            </div>
+            <div class="ai-card-tags">
+              <span class="ai-pill accent">Model Context Protocol</span>
+              <span class="ai-pill accent">Tool Calling QA</span>
+              <span class="ai-pill">JSON Schema Testing</span>
+              <span class="ai-pill">Sandbox Security</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Red Teaming & Prompt Injection -->
+          <div class="ai-stack-card">
+            <div>
+              <div class="ai-card-header">
+                <div class="ai-card-icon">🛡️</div>
+                <div class="ai-card-title-group">
+                  <div class="ai-card-title">Prompt Injection & Adversarial Red Teaming</div>
+                  <div class="ai-card-subtitle">AI Security & OWASP LLM Auditing</div>
+                </div>
+              </div>
+              <div class="ai-card-desc">
+                Adversarial fuzzing and automated jailbreak testing against direct and indirect prompt injections. Stress-testing guardrails against PII extraction, system prompt leakage, and unsafe tool execution.
+              </div>
+            </div>
+            <div class="ai-card-tags">
+              <span class="ai-pill accent">Prompt Injection</span>
+              <span class="ai-pill accent">Red Teaming</span>
+              <span class="ai-pill">OWASP Top 10 LLM</span>
+              <span class="ai-pill">Adversarial Fuzzing</span>
+            </div>
+          </div>
+
+          <!-- Card 4: RAG Evaluation & Knowledge Graphs -->
+          <div class="ai-stack-card">
+            <div>
+              <div class="ai-card-header">
+                <div class="ai-card-icon">🧠</div>
+                <div class="ai-card-title-group">
+                  <div class="ai-card-title">RAG Evaluation & AI Test Knowledge Graphs</div>
+                  <div class="ai-card-subtitle">Semantic Scoring & Traceability</div>
+                </div>
+              </div>
+              <div class="ai-card-desc">
+                Systematic evaluation of Retrieval-Augmented Generation (faithfulness, answer relevancy, and context recall). Structuring test requirements, codebases, and defect traces into Knowledge Graphs for intelligent coverage analysis.
+              </div>
+            </div>
+            <div class="ai-card-tags">
+              <span class="ai-pill accent">RAG Evaluation</span>
+              <span class="ai-pill accent">Test Knowledge Graphs</span>
+              <span class="ai-pill">Faithfulness Scoring</span>
+              <span class="ai-pill">Semantic Validation</span>
+            </div>
+          </div>
+
+          <!-- Card 5: System 1 & Edge AI -->
+          <div class="ai-stack-card">
+            <div>
+              <div class="ai-card-header">
+                <div class="ai-card-icon">⚡</div>
+                <div class="ai-card-title-group">
+                  <div class="ai-card-title">System 1 AI & Edge Model Verification</div>
+                  <div class="ai-card-subtitle">Low-Latency & On-Device Testing</div>
+                </div>
+              </div>
+              <div class="ai-card-desc">
+                Quality assurance for reflexive, sub-50ms System 1 AI layers and quantized edge models. Benchmarking Time-To-First-Token (TTFT), memory footprint, drift, and deterministic fallbacks in resource-constrained environments.
+              </div>
+            </div>
+            <div class="ai-card-tags">
+              <span class="ai-pill accent">System 1 AI</span>
+              <span class="ai-pill accent">Edge AI Models</span>
+              <span class="ai-pill">Sub-50ms TTFT</span>
+              <span class="ai-pill">Quantization & Drift</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Python & Playwright Core -->
+          <div class="ai-stack-card">
+            <div>
+              <div class="ai-card-header">
+                <div class="ai-card-icon">🎭</div>
+                <div class="ai-card-title-group">
+                  <div class="ai-card-title">Modern Automation: Python & Playwright</div>
+                  <div class="ai-card-subtitle">High-Speed E2E & API Engine</div>
+                </div>
+              </div>
+              <div class="ai-card-desc">
+                Architecting next-generation test suites using Python and Playwright with asynchronous test runners, Pytest fixtures, self-healing locators, and automated synthetic test data pipelines.
+              </div>
+            </div>
+            <div class="ai-card-tags">
+              <span class="ai-pill accent">Python</span>
+              <span class="ai-pill accent">Playwright</span>
+              <span class="ai-pill">Async Pytest</span>
+              <span class="ai-pill">Self-Healing Tests</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1140,8 +1457,8 @@
 
           <div class="timeline-h-item">
             <div class="timeline-h-popup">
-              <strong>Agentic QA</strong><br>
-              AI-Augmented SDET workflows using Claude & LLMs.
+              <strong>AI & Agentic SDET</strong><br>
+              SWARM testing, MCP protocols, Playwright & Python, RAG evaluation, Red Teaming & Edge AI models.
             </div>
             <div class="timeline-h-dot"></div>
             <div class="timeline-h-year">2024-Present</div>
@@ -1159,11 +1476,14 @@
 
         <!-- MOTIVUS -->
         <div class="exp-card">
-          <div class="exp-role">QA Automation Engineer</div>
+          <div class="exp-role">QA Automation Engineer & SDET</div>
           <div class="exp-period">2015 — Present</div>
           <div class="exp-company">MOTIVUS — Enterprise Software Consulting</div>
           <ul class="exp-bullets">
-            <li>Lead QA automation strategy for large-scale software systems, <strong>ensuring quality gates</strong> across critical services.</li>
+            <li>Lead QA automation and quality architecture strategy for enterprise systems, <strong>bridging 10+ years of testing foundations with next-gen AI engineering</strong>.</li>
+            <li>Architected and implemented <strong>AI-augmented test automation suites</strong> using <strong>Python and Playwright</strong>, executing <strong>Multi-Agent SWARM testing</strong>, <strong>Model Context Protocol (MCP)</strong> validation, and <strong>Prompt Injection Red Teaming</strong>.</li>
+            <li>Engineered <strong>RAG evaluation pipelines</strong> (scoring Faithfulness, Answer Relevance, and Context Precision) and integrated <strong>AI Test Knowledge Graphs</strong> to ensure end-to-end requirement traceability.</li>
+            <li>Conducted performance and drift testing for <strong>System 1 / Edge AI models</strong>, benchmarking sub-50ms latency (TTFT) and throughput on constrained environments.</li>
             <li>Architected and maintained <strong>BDD automation frameworks</strong> using Java, Cucumber, and Selenium, enabling continuous regression testing within CI/CD pipelines managed via <strong>Jenkins</strong>.</li>
             <li>Designed and executed comprehensive <strong>REST API test suites</strong> for high-availability <strong>Healthcare & Financial systems</strong>, validating complex transaction flows and data compliance.</li>
             <li>Implemented automated testing for <strong>Data Streaming pipelines</strong> using <strong>Kafka</strong>, validating real-time data integrity, transformations, and event-driven architectures.</li>
@@ -1355,18 +1675,18 @@
         text: "Hi there! I'm Emmanuel's virtual assistant. I'm here to help you quickly explore his technical profile. What would you like to know?",
         options: [
           { text: "👤 Professional Summary", action: "summary" },
-          { text: "⚡ Tech Stack", action: "stack" },
+          { text: "🤖 AI & Agentic Stack", action: "ai" },
+          { text: "⚡ Core Tech Stack", action: "stack" },
           { text: "💼 Healthcare & Fintech", action: "finance" },
-          { text: "🤖 AI & Automation", action: "ai" },
           { text: "📅 Availability", action: "status" }
         ]
       },
       summary: {
-        text: "Emmanuel is a **Senior QA Automation Engineer & SDET** with 10+ years of experience. He specializes in architecting robust testing frameworks for **Healthcare APIs and Financial Gateways** at scale.",
+        text: "Emmanuel is a **Senior QA Automation Engineer & SDET with 10+ years of enterprise experience**. He bridges foundational software engineering and BDD test architecture with advanced **AI Quality Engineering & Agentic Testing**.",
         next: "anything_else"
       },
       stack: {
-        text: "His core stack includes **Java, Selenium, and Cucumber**. He's an expert in **Kafka Data Streaming**, REST Assured, and CI/CD pipelines.",
+        text: "His core automation stack combines **Python & Playwright** alongside **Java, Selenium, Cucumber BDD**, REST APIs, and event-driven testing with **Kafka**.",
         next: "anything_else"
       },
       finance: {
@@ -1374,7 +1694,7 @@
         next: "anything_else"
       },
       ai: {
-        text: "He is a pioneer in **AI-Augmented Quality Engineering**, integrating autonomous agents to accelerate test generation and predict code defects.",
+        text: "Backed by 10+ years of QA rigor, Emmanuel specializes in **Model Context Protocol (MCP)**, **SWARM Testing**, **Prompt Injection Red Teaming**, **Model Orchestration**, **RAG Evaluation**, **System 1 / Edge AI Models**, and **AI Test Knowledge Graphs**.",
         next: "anything_else"
       },
       status: {
@@ -1384,9 +1704,9 @@
       anything_else: {
         text: "Would you like to dive deeper into any other area?",
         options: [
-          { text: "⚡ Tech Stack", action: "stack" },
+          { text: "🤖 AI & Agentic Stack", action: "ai" },
+          { text: "⚡ Core Tech Stack", action: "stack" },
           { text: "💼 Healthcare & Fintech", action: "finance" },
-          { text: "🤖 AI & Automation", action: "ai" },
           { text: "📬 Direct Contact", action: "contact" }
         ]
       },

@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const htmlPath = path.join(__dirname, 'Emmanuel_Gonzalez_Antigravity_CV.html');
+const htmlPath = path.join(__dirname, 'index.html');
 const pdfPath = path.join(__dirname, 'Emmanuel_Gonzalez_Antigravity_CV.pdf');
 
 (async () => {
@@ -30,10 +30,8 @@ const pdfPath = path.join(__dirname, 'Emmanuel_Gonzalez_Antigravity_CV.pdf');
     path: pdfPath,
     format: 'A4',
     printBackground: true,
-    preferCSSPageSize: false,
-    margin: { top: '0', right: '0', bottom: '0', left: '0' },
-    scale: 0.73,
-    pageRanges: '1'
+    preferCSSPageSize: true,
+    margin: { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' }
   });
 
   console.log(`✅ PDF saved to: ${pdfPath}`);

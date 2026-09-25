@@ -114,13 +114,33 @@ const doc = new Document({
           new TextRun({ text: "Senior QA Automation Engineer & SDET", bold: true, size: 20, color: DARK, font: "Calibri" }),
           new TextRun({ text: " with ", size: 20, color: MUTED, font: "Calibri" }),
           new TextRun({ text: "10+ years", bold: true, size: 20, color: ACCENT, font: "Calibri" }),
-          new TextRun({ text: " of experience delivering high-quality software across ", size: 20, color: MUTED, font: "Calibri" }),
-          new TextRun({ text: "large-scale payment platforms and financial systems", bold: true, size: 20, color: DARK, font: "Calibri" }),
-          new TextRun({ text: ". Proven track record in architecting robust BDD automation frameworks using Java, Cucumber, and Selenium, while integrating tests into CI/CD pipelines. Currently pioneering ", size: 20, color: MUTED, font: "Calibri" }),
-          new TextRun({ text: "AI-augmented quality engineering", bold: true, size: 20, color: DARK, font: "Calibri" }),
-          new TextRun({ text: " workflows using Cursor, Claude, Codex, and Antigravity to accelerate test development and defect prediction. Passionate about shifting quality left and driving engineering excellence across cross-functional teams.", size: 20, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: " of enterprise experience delivering mission-critical software across ", size: 20, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: "large-scale healthcare platforms, financial services, and event-driven architectures (Kafka)", bold: true, size: 20, color: DARK, font: "Calibri" }),
+          new TextRun({ text: ". Pioneering the evolution from deterministic test automation to ", size: 20, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: "AI & Agentic Quality Engineering", bold: true, size: 20, color: DARK, font: "Calibri" }),
+          new TextRun({ text: ": architecting test frameworks with Python and Playwright, validating Model Context Protocol (MCP) ecosystems, executing Multi-Agent SWARM Testing, conducting Prompt Injection Red Teaming, evaluating RAG pipelines, and benchmarking System 1 / Edge AI models. Bridging a decade of enterprise rigor with next-generation AI systems.", size: 20, color: MUTED, font: "Calibri" }),
         ]
       }),
+
+      // ═══════════════════════════════════════
+      // AI & AGENTIC QUALITY ENGINEERING STACK
+      // ═══════════════════════════════════════
+      heading("AI & AGENTIC QUALITY ENGINEERING STACK"),
+      new Paragraph({
+        spacing: { before: 80, after: 120 },
+        shading: { type: ShadingType.SOLID, color: LIGHT_BG },
+        children: [
+          new TextRun({ text: "10+ YEARS DISTINCTION: ", bold: true, size: 19, color: ACCENT, font: "Calibri" }),
+          new TextRun({ text: "Not an entry-level shift into AI hype, but the natural evolution of 10+ years in enterprise SDET architecture. We apply battle-tested software engineering rigor, deterministic quality gates, and shift-left discipline to probabilistic LLMs, autonomous agent swarms, and edge AI architectures.", size: 19, color: DARK, font: "Calibri" }),
+        ]
+      }),
+      bullet("**Multi-Agent SWARM Testing & Model Orchestration:** Engineering autonomous agent swarms for concurrent exploratory QA, distributed stress testing, and real-world persona simulation. Validating multi-model routing, fallback strategies, and agent consensus mechanisms."),
+      bullet("**Model Context Protocol (MCP) Ecosystem:** Testing interoperability across diverse MCP servers and clients. Auditing Function/Tool-Calling execution contracts, schema conformance, parameter extraction, token budget consumption, and tool sandboxing."),
+      bullet("**Prompt Injection & Adversarial Red Teaming:** Adversarial fuzzing and automated jailbreak testing against direct and indirect prompt injections. Stress-testing guardrails against PII extraction, system prompt leakage, and unsafe tool execution aligned with OWASP Top 10 for LLMs."),
+      bullet("**RAG Evaluation & AI Test Knowledge Graphs:** Systematic evaluation of Retrieval-Augmented Generation (faithfulness, answer relevancy, and context recall). Structuring test requirements, codebases, and defect traces into Knowledge Graphs for intelligent coverage analysis."),
+      bullet("**System 1 AI & Edge Model Verification:** Quality assurance for reflexive, sub-50ms System 1 AI layers and quantized edge models. Benchmarking Time-To-First-Token (TTFT), memory footprint, drift, and deterministic fallbacks in resource-constrained environments."),
+      bullet("**Modern Automation (Python & Playwright):** High-speed, resilient E2E test suites pairing Python with Playwright, featuring asynchronous test runners, Pytest fixtures, self-healing locators, and automated synthetic test data pipelines."),
+      spacer(150),
 
       // ═══════════════════════════════════════
       // KEY ACHIEVEMENTS
@@ -253,21 +273,21 @@ const doc = new Document({
         spacing: { before: 100, after: 60 },
         children: [
           new TextRun({ text: "Languages & Core:  ", bold: true, size: 20, color: DARK, font: "Calibri" }),
-          new TextRun({ text: "Java  ·  SQL  ·  C++  ·  Visual Basic", size: 20, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: "Python  ·  Java  ·  SQL  ·  C++  ·  Visual Basic", size: 20, color: MUTED, font: "Calibri" }),
         ]
       }),
       new Paragraph({
         spacing: { after: 60 },
         children: [
           new TextRun({ text: "Automation & Testing:  ", bold: true, size: 20, color: DARK, font: "Calibri" }),
-          new TextRun({ text: "Selenium  ·  Cucumber / BDD  ·  REST API Testing  ·  Postman  ·  SOAPUI  ·  JMeter  ·  Spring Boot", size: 20, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: "Playwright  ·  Selenium  ·  Cucumber / BDD  ·  REST API Testing  ·  Postman  ·  SOAPUI  ·  JMeter  ·  Spring Boot", size: 20, color: MUTED, font: "Calibri" }),
         ]
       }),
       new Paragraph({
         spacing: { after: 60 },
         children: [
-          new TextRun({ text: "AI & Emerging Tech:  ", bold: true, size: 20, color: DARK, font: "Calibri" }),
-          new TextRun({ text: "Agentic Programming  ·  Cursor  ·  Claude  ·  Codex  ·  Antigravity", size: 20, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: "AI & Agentic Testing Stack:  ", bold: true, size: 20, color: DARK, font: "Calibri" }),
+          new TextRun({ text: "Model Context Protocol (MCP)  ·  SWARM Testing  ·  Prompt Injection & Red Teaming  ·  Model Orchestration  ·  RAG Evaluation  ·  System 1 & Edge AI  ·  AI Test Knowledge Graphs  ·  Agentic Programming  ·  Cursor  ·  Claude  ·  Antigravity", size: 20, color: MUTED, font: "Calibri" }),
         ]
       }),
       new Paragraph({
