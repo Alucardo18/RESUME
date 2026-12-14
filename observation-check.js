@@ -1,9 +1,14 @@
 'use strict';
 
-// Run with "node observation-check.js" to reproduce the failure or add --fixed to verify the repair.
+// Run with "node observation-check.js --fault=record" or add --fixed to verify the repair.
+// Available faults: record (wrong ID), storage (default), event (changed Kafka payload).
 // A local simulation. No patient data, network connection, Kafka broker or database is required.
 (() => {
-  function makeTrace(fixed = false) {
+  function makeTrace(fixed = false, fault = 'storage') {
+    if (!['record', 'storage', 'event'].includes(fault)) {
+      throw new RangeError('Use --fault=record, --fault=storage or --fault=event.');
+    }
+    const error = fixed ? null : fault;
     const response = {
       status: 200,
       body: {
@@ -18,12 +23,12 @@
     // Represent the serialized message received by a consumer.
     const event = JSON.parse(JSON.stringify({
       key: id,
-      payload: { value: valueQuantity.value, unit: valueQuantity.unit },
+      payload: { value: error === 'event' ? 89 : valueQuantity.value, unit: valueQuantity.unit },
     }));
     const row = {
-      observation_id: event.key,
-      // Deliberately simulate a transposed value after the event was consumed.
-      reading: fixed ? event.payload.value : 89,
+      observation_id: error === 'record' ? 'obs-71' : event.key,
+      // A corrupt Kafka value also reaches storage, even if the consumer is correct.
+      reading: error === 'storage' ? 89 : event.payload.value,
       unit: event.payload.unit,
     };
     return { response, event, row };
@@ -48,7 +53,8 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { makeTrace, checkTrace };
     if (require.main !== module) return;
-    const checks = checkTrace(makeTrace(process.argv.includes('--fixed')));
+    const fault = process.argv.find(arg => arg.startsWith('--fault='))?.slice('--fault='.length);
+    const checks = checkTrace(makeTrace(process.argv.includes('--fixed'), fault));
     for (const check of checks) {
       const result = check.passed ? 'PASS' : 'FAIL';
       console.log(result, check.name, '· expected', check.expected, '· received', check.actual);

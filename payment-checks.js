@@ -38,6 +38,7 @@
       {
         keyword: 'When',
         text: 'I POST the payment to "/payments"',
+        get responseStatus() { return response?.status; },
         execute() {
           response = post(request);
           return `HTTP ${response.status}\n${JSON.stringify(response.body)}`;
@@ -111,6 +112,24 @@
   const button = document.querySelector('#run-demo-btn');
   const duplicateOption = document.querySelector('#allow-duplicates');
   const status = document.querySelector('#demo-status');
+  const finding = document.querySelector('#payment-finding');
+  const verdict = document.querySelector('#payment-verdict');
+  const switchPayment = document.querySelector('#switch-payment');
+
+  function showFinding(passed, retryStatus) {
+    const heading = element('strong', passed ? 'pass' : 'fail', passed ? 'Passed' : 'Failed');
+    let reason;
+    if (passed) {
+      reason = 'The first payment succeeded (201). The retry was rejected (' + retryStatus + '), preventing a second charge.';
+    } else if (retryStatus === 201) {
+      reason = 'The API accepted the same payment twice (201). I expected the retry to be rejected (409). A customer could be charged twice.';
+    } else {
+      reason = 'A response broke the payment contract. Check the failed step in the execution console.';
+    }
+    verdict.replaceChildren(heading, ' · ' + reason);
+    switchPayment.textContent = duplicateOption.checked ? 'Fix & rerun' : 'Simulate the bug';
+    finding.hidden = false;
+  }
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -152,9 +171,16 @@
 
   duplicateOption.addEventListener('change', () => {
     resetResults();
-    log('Waiting for suite execution…', 'idle');
+    finding.hidden = true;
+    log(duplicateOption.checked ? 'Duplicate protection is off. Run the suite to test a retry.' : 'Duplicate protection is back on. Run the suite to verify the fix.', 'idle');
     status.textContent = 'Run the suite to test this setting.';
     button.textContent = 'Run BDD suite ▶';
+  });
+
+  switchPayment.addEventListener('click', () => {
+    if (duplicateOption.disabled) return;
+    duplicateOption.checked = !duplicateOption.checked;
+    button.click();
   });
 
   button.addEventListener('click', async () => {
@@ -162,6 +188,11 @@
     button.setAttribute('aria-disabled', 'true');
     const allowDuplicates = duplicateOption.checked;
     duplicateOption.disabled = true;
+    switchPayment.setAttribute('aria-disabled', 'true');
+    if (!finding.hidden) {
+      switchPayment.textContent = 'Running…';
+      verdict.textContent = allowDuplicates ? 'Testing a retry with duplicate protection off…' : 'Verifying the fix with duplicate protection on…';
+    }
     button.textContent = 'Running…';
     status.textContent = 'Running scenarios…';
     resetResults();
@@ -169,6 +200,7 @@
     let passedScenarios = 0;
     let passedSteps = 0;
     let totalSteps = 0;
+    let retryStatus;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     try {
       for (const [index, scenario] of scenarios.entries()) {
@@ -176,6 +208,7 @@
         let allPassed = true;
         let stepIndex = 0;
         for (const step of executeScenario(scenario, allowDuplicates)) {
+          if (scenario.retry && step.responseStatus !== undefined) retryStatus = step.responseStatus;
           const row = sourceRows[index][stepIndex++];
           row.dataset.state = step.state;
           const bottom = row.getBoundingClientRect().bottom - source.getBoundingClientRect().bottom;
@@ -191,9 +224,11 @@
       const result = summary(passedScenarios, passedSteps, totalSteps);
       status.textContent = result;
       log(result, passedScenarios === scenarios.length ? 'passed' : 'failed');
+      showFinding(passedScenarios === scenarios.length, retryStatus);
     } finally {
       button.textContent = 'Re-run suite ↻';
       button.removeAttribute('aria-disabled');
+      switchPayment.removeAttribute('aria-disabled');
       duplicateOption.disabled = false;
     }
   });

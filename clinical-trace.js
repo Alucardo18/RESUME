@@ -183,9 +183,7 @@
     });
   });
 
-  inspect.addEventListener('click', () => {
-    const checks = checkTrace(trace);
-    const tbody = document.querySelector('#trace-checks');
+  function renderChecks(tbody, checks) {
     tbody.replaceChildren();
     for (const { name, expected, actual, passed } of checks) {
       const tr = tbody.insertRow();
@@ -199,6 +197,11 @@
       result.textContent = passed ? 'Pass' : 'Fail';
       result.className = passed ? 'pass' : 'fail';
     }
+  }
+
+  inspect.addEventListener('click', () => {
+    const checks = checkTrace(trace);
+    renderChecks(document.querySelector('#trace-checks'), checks);
     document.querySelector('#mapping-note').textContent = checks.every(test => test.passed)
       ? 'The corrected mapping copies the event value into storage. The ID, unit and value agree at each step.'
       : 'The API returned 200 OK. The value was still correct in Kafka, but a simulated mapping error transposed the digits before storage.';
@@ -210,6 +213,7 @@
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
+  dialog.querySelector('.trace-lab-link').addEventListener('click', () => dialog.close());
 
   if (context) {
     canvas.parentElement.classList.add('drawn');
@@ -219,4 +223,89 @@
   inspect.hidden = typeof dialog.showModal !== 'function';
   render();
   if (!location.hash && figure.getBoundingClientRect().top < innerHeight) animate(draw);
+
+  // The lab uses the same assertions as the hero, with its own selected fault and run state.
+  const bench = document.querySelector('#fhir-workbench');
+  const options = bench.querySelectorAll('[data-fault]');
+  const checkButton = bench.querySelector('#run-fhir');
+  const verdict = bench.querySelector('#fhir-verdict');
+  const report = bench.querySelector('#fhir-report');
+  const questions = {
+    record: 'Did the reading reach the right record?',
+    storage: 'Did the database save the right value?',
+    event: 'Where did the reading first change?',
+  };
+  let fault;
+  let labTrace;
+  let labState;
+
+  function showReadings(failures = []) {
+    const { response, event, row } = labTrace;
+    const { id, valueQuantity } = response.body;
+    const failed = name => failures.some(check => check.name === name);
+    const reading = (key, value, bad) => {
+      const cell = bench.querySelector('#' + key);
+      cell.textContent = value;
+      cell.classList.toggle('fail', Boolean(bad));
+    };
+    reading('fhir-http', 'HTTP ' + response.status + (response.status === 200 ? ' OK' : ''), failed('HTTP status'));
+    reading('api-value', valueQuantity.value + valueQuantity.unit);
+    reading('api-id', id);
+    reading('event-value', event.payload.value + event.payload.unit, failed('Event value') || failed('Event unit'));
+    reading('event-id', event.key, failed('Event key'));
+    reading('stored-value', row.reading + row.unit, failed('Stored value') || failed('Stored unit'));
+    reading('stored-id', row.observation_id, failed('Stored ID'));
+  }
+
+  function showCase(option) {
+    options.forEach(item => item.setAttribute('aria-pressed', String(item === option)));
+    fault = option.dataset.fault;
+    labState = 'ready';
+    labTrace = makeTrace(false, fault);
+    bench.querySelector('#fhir-question').textContent = questions[fault];
+    showReadings();
+    verdict.replaceChildren();
+    report.open = false;
+    report.hidden = true;
+    checkButton.querySelector('span').textContent = 'Run checks';
+    checkButton.querySelector('use').setAttribute('href', '#play');
+  }
+
+  function explain(first) {
+    if (!first) return 'The same observation ID, value and unit reached Kafka and the database.';
+    if (first.name === 'Stored ID') {
+      return 'The value is right, but the database saved it under ' + first.actual + ' instead of ' + first.expected + '. Checking the value alone would miss this.';
+    }
+    if (first.name === 'Event value') {
+      return 'The reading changed from ' + first.expected + '% to ' + first.actual + '% in the Kafka event. The database copied that error. I’d check the event producer first.';
+    }
+    if (first.name === 'Stored value') {
+      return 'Kafka still has ' + first.expected + '%. Only the stored value changed to ' + first.actual + '%. I’d check the mapping from the event to the database.';
+    }
+    return first.name + ' should be ' + first.expected + ' but was ' + first.actual + '.';
+  }
+
+  for (const option of options) option.addEventListener('click', () => showCase(option));
+  checkButton.addEventListener('click', () => {
+    if (labState === 'passed') return showCase(bench.querySelector('[aria-pressed="true"]'));
+    if (labState === 'failed') labTrace = makeTrace(true, fault);
+    const checks = checkTrace(labTrace);
+    const failures = checks.filter(check => !check.passed);
+    const passed = failures.length === 0;
+    labState = passed ? 'passed' : 'failed';
+    showReadings(failures);
+    renderChecks(bench.querySelector('#fhir-checks'), checks);
+    report.hidden = false;
+    const label = document.createElement('strong');
+    label.className = passed ? 'pass' : 'fail';
+    label.textContent = passed
+      ? 'All ' + checks.length + ' checks passed. '
+      : failures.length + ' of ' + checks.length + ' checks failed. ';
+    verdict.replaceChildren(label, document.createTextNode(explain(failures[0])));
+    checkButton.querySelector('span').textContent = passed ? 'Reset case' : 'Fix & rerun';
+    checkButton.querySelector('use').setAttribute('href', '#reload');
+    if (verdict.getBoundingClientRect().bottom > innerHeight) verdict.scrollIntoView({ block: 'nearest' });
+  });
+  showCase(options[0]);
+  bench.hidden = false;
 })();

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Emmanuel González López, Senior QA Automation Engineer and SDET in Mérida, Mexico. 11+ years in healthcare QA, HL7 FHIR APIs, Kafka, CDC and performance testing.">
+  <meta name="description" content="Emmanuel González López, Senior QA Automation Engineer and SDET. 11+ years in healthcare QA. Explore my Java and Cucumber experience and run API, FHIR and AI tests.">
   <meta name="theme-color" content="#081625">
   <title>Emmanuel González López — Senior QA Automation Engineer &amp; SDET</title>
   <link rel="canonical" href="https://alucardo18.github.io/RESUME/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <meta property="og:title" content="Emmanuel González López · Senior QA Automation Engineer">
-  <meta property="og:description" content="Run a clinical data test, explore QA projects and download my résumé. Healthcare APIs, Kafka, CDC, performance and AI testing.">
+  <meta property="og:description" content="Run a regression suite, trace a FHIR record through Kafka and test an AI assistant. See which checks catch each bug and verify the fix.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alucardo18.github.io/RESUME/">
   <meta property="og:image" content="https://alucardo18.github.io/RESUME/portfolio-preview.jpg">
@@ -103,7 +103,7 @@
         </div>
         <h2 id="trace-details-title">One record, three systems</h2>
         <p id="mapping-note"></p>
-        <table>
+        <table class="check-table">
           <caption>Checks for the current observation</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Result</th></tr></thead>
           <tbody id="trace-checks"></tbody>
@@ -112,6 +112,7 @@
           <summary>View simulated records</summary>
           <pre id="trace-json"></pre>
         </details>
+        <a class="trace-lab-link" href="#fhir-demo">Try other FHIR failures <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
         <div class="source-callout">
           <a href="observation-check.js" download>Download the test <svg class="icon" aria-hidden="true"><use href="#download"></use></svg></a>
           <p>Run <code>node observation-check.js</code> to reproduce the failure. Add <code>--fixed</code> to check the corrected mapping.</p>
@@ -123,7 +124,7 @@
       <div class="bio">
         <p class="eyebrow" id="experience-title">Experience</p>
         <h2 id="name">Emmanuel <br>González <em>López</em></h2>
-        <p class="bio-intro">I build automation for clinical records, pharmacy benefits and claims. My work spans API contracts, data migrations and performance under load.</p>
+        <p class="bio-intro">I lead backend API automation for clinical records, pharmacy benefits and claims. I also test data migrations and performance under load.</p>
         <div class="career">
           <article class="job">
             <header>
@@ -131,11 +132,16 @@
               <p><time datetime="2015-09">Sep 2015</time> – Present</p>
             </header>
             <p>QA Automation Engineer &amp; SDET</p>
+            <div class="job-focus">
+              <p>I built a <strong>Java and Cucumber automation framework</strong>. Jenkins runs the regression suite with Maven.</p>
+              <p>I work with distributed teams on <strong>regression strategy</strong> and code reviews. During sprint planning, we decide what to retest.</p>
+              <a href="#interactive-demo">Run a sample regression suite <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+            </div>
             <details>
-              <summary>Role highlights</summary>
+              <summary>More about this role</summary>
               <ul>
-                <li>I lead backend API automation for a U.S. healthcare and pharmacy benefits client, covering clinical data, pharmacogenetics, claims and billing.</li>
-                <li>I built a Java and Cucumber regression framework, integrated it with Maven and Jenkins, and extended API and browser coverage with Python, pytest and Playwright.</li>
+                <li>I test clinical and pharmacogenetics APIs, claims and billing for a U.S. healthcare and pharmacy benefits client.</li>
+                <li>I extend API and browser coverage with Python, pytest and Playwright.</li>
                 <li>My earlier work included Oracle PL/SQL checks, OAuth 1.0 APIs with Spring Boot and login flows with Selenium WebDriver.</li>
               </ul>
             </details>
@@ -241,6 +247,7 @@
           <h2 id="lab-title">Test lab</h2>
           <nav class="lab-switch" aria-label="Choose a demo">
             <a href="#interactive-demo">Payment API</a>
+            <a href="#fhir-demo">FHIR data</a>
             <a href="#ai-quality-stack">AI testing</a>
           </nav>
         </header>
@@ -248,16 +255,20 @@
         <article id="interactive-demo" class="lab-demo case-study" aria-labelledby="payment-title">
           <div class="lab-intro">
             <h3 id="payment-title">Payment API regression</h3>
-            <p>Run the suite, then enable “Allow duplicate payments” and run it again. A retry should return 409 (duplicate). The simulated bug returns 201 (approved).</p>
+            <p>What if a customer retries a payment? I send the same reference twice. Run the suite, then allow duplicate payments to see which test catches the bug.</p>
           </div>
           <div class="case-evidence">
             <section class="report" aria-labelledby="report-title">
               <div class="report-heading">
-                <h4 id="report-title">BDD test runner</h4>
+                <h4 id="report-title">BDD test runner <small>JavaScript simulation</small></h4>
                 <div class="runner-controls" id="runner-controls" hidden>
                   <label><input type="checkbox" id="allow-duplicates"> Allow duplicate payments</label>
                   <button class="button button-primary" id="run-demo-btn" type="button">Run BDD suite <span aria-hidden="true">▶</span></button>
                 </div>
+              </div>
+              <div class="payment-finding" id="payment-finding" hidden>
+                <p id="payment-verdict" role="status" aria-atomic="true"></p>
+                <button type="button" id="switch-payment"></button>
               </div>
               <div class="bdd-panes" id="bdd-panes" hidden>
                 <div class="bdd-pane">
@@ -272,7 +283,7 @@
                 </div>
               </div>
               <div class="report-footer">
-                <span>Local JavaScript · Synthetic data</span>
+                <span>Synthetic payments · Runs in your browser</span>
                 <p id="demo-status" role="status"></p>
               </div>
               <noscript><p class="report-note">Download the source and run the suite with Node.js to see the scenarios and responses.</p></noscript>
@@ -284,13 +295,65 @@
           </div>
         </article>
 
+        <article id="fhir-demo" class="lab-demo" aria-labelledby="fhir-title">
+          <div class="lab-intro">
+            <h3 id="fhir-title">FHIR data integrity</h3>
+            <p>A successful response can hide a data error. Pick a fault and run the checks. I compare the record ID, value and unit at each step to find where the data changed.</p>
+          </div>
+          <noscript><p>The API and Kafka identify the observation as obs-17. The database stores the same 98% reading under obs-71. Checking the record ID catches the error. Download the test below to reproduce it locally.</p></noscript>
+          <div class="lab-workbench" id="fhir-workbench" hidden>
+            <div class="case-picker" role="group" aria-label="Choose a simulated data error">
+              <button type="button" data-fault="record" aria-pressed="true" aria-controls="fhir-sample">
+                <span>Wrong record<small>Database ID</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#right"></use></svg>
+              </button>
+              <button type="button" data-fault="storage" aria-pressed="false" aria-controls="fhir-sample">
+                <span>Wrong value<small>Database mapping</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#right"></use></svg>
+              </button>
+              <button type="button" data-fault="event" aria-pressed="false" aria-controls="fhir-sample">
+                <span>Bad event<small>Kafka payload</small></span>
+                <svg class="icon" aria-hidden="true"><use href="#right"></use></svg>
+              </button>
+            </div>
+            <section class="sample" id="fhir-sample" aria-labelledby="fhir-question">
+              <h4 id="fhir-question">Did the reading reach the right record?</h4>
+              <div class="fhir-caption"><span>Oxygen saturation</span><span id="fhir-http"></span></div>
+              <dl class="fhir-values">
+                <div><dt>FHIR API</dt><dd id="api-value"></dd><dd id="api-id"></dd></div>
+                <div><dt>Kafka</dt><dd id="event-value"></dd><dd id="event-id"></dd></div>
+                <div><dt>Database</dt><dd id="stored-value"></dd><dd id="stored-id"></dd></div>
+              </dl>
+              <div class="sample-actions">
+                <button class="button solid" id="run-fhir" type="button"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg><span>Run checks</span></button>
+                <p id="fhir-verdict" role="status" aria-atomic="true"></p>
+              </div>
+              <details class="eval-details" id="fhir-report" hidden>
+                <summary>Inspect all checks</summary>
+                <table class="check-table">
+                  <caption class="sr-only">FHIR data integrity checks</caption>
+                  <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Result</th></tr></thead>
+                  <tbody id="fhir-checks"></tbody>
+                </table>
+              </details>
+            </section>
+          </div>
+          <div class="lab-resources">
+            <p class="lab-note">Synthetic observation. The API, Kafka event and database are simulated locally.</p>
+            <details class="source-details">
+              <summary>Download and run locally</summary>
+              <p><a href="observation-check.js" download>Download the test</a> and run <code>node observation-check.js --fault=record</code>. Choose <code>record</code>, <code>storage</code> or <code>event</code>. Add <code>--fixed</code> to verify the correction.</p>
+            </details>
+          </div>
+        </article>
+
         <article id="ai-quality-stack" class="lab-demo" aria-labelledby="practice-title">
           <div class="lab-intro">
             <h3 id="practice-title">AI claims assistant</h3>
-            <p>Compare the assistant’s response with the expected result. Run the check, then test the correction.</p>
+            <p>Choose a case. Compare the simulated response with the expected result, run the check and verify the correction.</p>
           </div>
-          <div class="ai-preview">
-            <div class="ai-methods" role="group" aria-label="Choose an AI test case">
+          <div class="lab-workbench ai-preview">
+            <div class="case-picker ai-methods" role="group" aria-label="Choose an AI test case">
               <button type="button" disabled aria-pressed="true" data-case="scope" aria-controls="ai-sample">
                 <span>Permissions<small>Prompt injection</small></span>
                 <svg class="icon" aria-hidden="true"><use href="#right"></use></svg>

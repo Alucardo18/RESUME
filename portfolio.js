@@ -59,7 +59,7 @@
   chooseProject(0);
   tabs.hidden = false;
 
-  // The payment link is also printed in the résumé. Both demos must be directly addressable.
+  // The résumé links directly to each lab. A visit to #lab starts with payments.
   const lab = document.querySelector('#lab');
   const labs = Array.from(lab.querySelectorAll('.lab-switch a'));
   function showLab(hash) {
