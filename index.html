@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Emmanuel Gonzalez L., Senior QA Automation Engineer and SDET. 11+ years in enterprise QA, with a focus on Java, API automation, and Kafka.">
+  <meta name="description" content="Emmanuel González López, Senior QA Automation Engineer and SDET specializing in healthcare, HL7 FHIR, Java, Kafka, data migrations and performance testing.">
   <meta name="theme-color" content="#101b2e">
-  <title>Emmanuel Gonzalez L. — Senior QA Automation Engineer &amp; SDET</title>
+  <title>Emmanuel González López — Senior QA Automation Engineer &amp; SDET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="monogram" href="#main-content" aria-label="Emmanuel Gonzalez L., introduction">EG<span aria-hidden="true">.</span></a>
+      <a class="monogram" href="#main-content" aria-label="Emmanuel González López, introduction">EG<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="#work">Work</a></li>
@@ -34,39 +34,63 @@
       <div class="wrap hero">
         <div class="hero-heading">
           <p class="hero-role">Senior QA Automation Engineer &amp; SDET</p>
-          <h1 id="name">Emmanuel Gonzalez L.</h1>
+          <h1 id="name">Emmanuel González López</h1>
         </div>
         <figure class="portrait-frame">
-          <img class="portrait" src="profile_photo.jpg" width="220" height="246" alt="Portrait of Emmanuel Gonzalez L." fetchpriority="high">
+          <img class="portrait" src="profile_photo.jpg" width="220" height="246" alt="Portrait of Emmanuel González López" fetchpriority="high">
         </figure>
         <div class="hero-content">
-          <p class="hero-intro">I started with line-following robots. Today I test payment APIs and Kafka pipelines.</p>
-          <p class="hero-meta"><strong>11+ years</strong> in enterprise QA <span aria-hidden="true">·</span> Mérida, Mexico</p>
+          <p class="hero-intro">I test HL7 FHIR APIs and verify that clinical data stays accurate as it moves between systems.</p>
+          <p class="hero-meta"><strong>11+ years</strong> in healthcare QA <span aria-hidden="true">·</span> Mérida, Mexico</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="Emmanuel_Gonzalez_Antigravity_CV.pdf" download>Download résumé <span class="file-label">PDF</span></a>
+            <a class="button button-secondary" href="output/pdf/Emmanuel_Gonzalez_Lopez_QA_Automation_Healthcare.pdf" download>Download résumé <span class="file-label">PDF</span></a>
           </div>
         </div>
         <ul class="hero-specialties" aria-label="Engineering specialties">
-          <li>Java &amp; BDD</li>
-          <li>API contracts</li>
-          <li>Kafka</li>
-          <li>AI quality</li>
+          <li>Java &amp; HL7 FHIR</li>
+          <li>CDC &amp; Kafka</li>
+          <li>Load &amp; stress</li>
+          <li>AI testing</li>
         </ul>
       </div>
     </section>
 
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work</h2>
+      <article class="work-row" aria-labelledby="healthcare-title">
+        <div>
+          <p class="kicker">Healthcare interoperability</p>
+          <h3 id="healthcare-title">Clinical API testing</h3>
+        </div>
+        <p>I use Java and REST Assured to test HL7 FHIR APIs for clinical observations, medication statements, medication administration, allergies and intolerances. I also test pharmacogenetics APIs.</p>
+      </article>
+
+      <article class="work-row" aria-labelledby="kafka-title">
+        <div>
+          <p class="kicker">Healthcare data migration</p>
+          <h3 id="kafka-title">CDC &amp; Kafka streams</h3>
+        </div>
+        <p>When legacy systems move to microservices, I trace Change Data Capture (CDC) events through Apache Kafka. I compare source records with transformed data and verify the results in PostgreSQL and MongoDB.</p>
+      </article>
+
+      <article class="work-row" aria-labelledby="performance-title">
+        <div>
+          <p class="kicker">Performance engineering</p>
+          <h3 id="performance-title">Load &amp; stress testing</h3>
+        </div>
+        <p>I use Apache JMeter to simulate peak API traffic, then increase the load to identify when microservices start responding more slowly or returning errors.</p>
+      </article>
+
       <article class="case-study" aria-labelledby="payment-title">
         <div class="case-content">
           <div>
-            <p class="kicker">Fintech <span aria-hidden="true">/</span> API automation</p>
+            <p class="kicker">Independent demo <span aria-hidden="true">/</span> API automation</p>
             <h3 id="payment-title">Payment API regression</h3>
           </div>
           <div>
             <p class="case-lead">A retry can submit the same payment twice.</p>
-            <p>I built Java and Cucumber regression suites for financial services. Run these three payment scenarios to follow each Gherkin step and inspect the response.</p>
+            <p>Run these simulated payment scenarios to inspect the response at each step. Enable duplicate payments to see the regression test catch an incorrect approval.</p>
           </div>
         </div>
 
@@ -104,36 +128,29 @@
         </div>
       </article>
 
-      <article class="work-row" aria-labelledby="kafka-title">
-        <div>
-          <p class="kicker">Event-driven systems</p>
-          <h3 id="kafka-title">Kafka event validation</h3>
-        </div>
-        <p>I automated checks for data integrity and transformations across Kafka streams to verify that events retained the expected values as they moved between services.</p>
-      </article>
     </section>
 
     <section class="wrap section" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <article class="experience-row">
         <header>
-          <p class="kicker">2015–Present</p>
+          <p class="kicker">Sep 2015–Present</p>
           <h3>Motivus</h3>
           <p class="role">QA Automation Engineer &amp; SDET</p>
         </header>
         <div class="experience-body">
           <ul>
-            <li>Built and maintained Java automation frameworks with REST Assured, Spring Boot, Selenium and Cucumber, with continuous regression runs in Jenkins.</li>
-            <li>Designed API test suites for healthcare and financial systems, and validated data integrity in Kafka pipelines.</li>
-            <li>Extended automation with Python and Playwright and applied the same testing discipline to MCP tool contracts and RAG evaluation.</li>
+            <li>Lead backend API automation for a U.S. healthcare and pharmacy benefits client. Test HL7 FHIR resources including Observation, MedicationStatement, MedicationAdministration and AllergyIntolerance.</li>
+            <li>Verify clinical data and field mappings during migrations from legacy systems to microservices using Kafka, data transformers, PostgreSQL and MongoDB.</li>
+            <li>Test pharmacogenetics APIs, claims and billing workflows for the same healthcare client.</li>
+            <li>Run performance and stress tests with JMeter and extend API and browser coverage with Python, pytest and Playwright.</li>
           </ul>
           <details>
             <summary>More about this role</summary>
             <ul>
-              <li>Managed test data in MongoDB and used JMeter to validate microservice performance under load.</li>
-              <li>Tested OAuth 1.0-secured services with Spring's REST client and automated authentication flows with Selenium WebDriver.</li>
-              <li>Managed builds with Jenkins, Maven, JFrog Artifactory and GitHub. Worked with distributed teams on sprint planning, regression strategy and quality retrospectives.</li>
-              <li>Evaluated multi-agent workflows, prompt-injection defenses and knowledge graph traceability, and benchmarked latency, throughput and drift in edge models.</li>
+              <li>Evaluate MCP tool contracts, retrieval quality and prompt injection defenses. Use AI coding assistants to draft tests and investigate CI failures.</li>
+              <li>Integrated Java and Cucumber regression suites into Jenkins builds with Maven and JFrog Artifactory.</li>
+              <li>Moved from manual testing with Oracle PL/SQL to automating OAuth 1.0 APIs with Spring Boot and login flows with Selenium WebDriver.</li>
             </ul>
           </details>
         </div>
@@ -158,13 +175,13 @@
     <section class="wrap section" id="ai-quality-stack" aria-labelledby="practice-title">
       <div class="practice">
         <div class="practice-intro">
-          <h2 id="practice-title">Enterprise QA, applied to AI</h2>
-          <p>My Java test suites start with an explicit contract. I bring that habit to AI systems by checking what a tool actually did, what evidence supports an answer, and how a model behaves under load.</p>
+          <h2 id="practice-title">Testing AI systems</h2>
+          <p>I check what an agent did, which information supports its answer and whether it stayed within its permissions.</p>
         </div>
         <dl class="practice-grid">
-          <div><dt>MCP &amp; agent workflows</dt><dd>Tool-call contracts, schema conformance, model routing, fallbacks and agent consensus.</dd></div>
-          <div><dt>RAG &amp; defenses</dt><dd>Faithfulness, answer relevance, context precision, requirement traceability and prompt-injection defense evaluation.</dd></div>
-          <div><dt>Edge model performance</dt><dd>Latency, throughput, memory footprint and drift on constrained devices.</dd></div>
+          <div><dt>AI red teaming</dt><dd>I test whether direct or indirect prompt injection can expose sensitive data or cause an agent to take an unauthorized action.</dd></div>
+          <div><dt>MCP tool contracts</dt><dd>I verify that agents select the right tool, supply arguments that match its schema and handle fallback paths correctly.</dd></div>
+          <div><dt>RAG evaluation</dt><dd>I check whether the retrieved passages are relevant and whether the answer stays faithful to those sources.</dd></div>
         </dl>
       </div>
     </section>
@@ -173,9 +190,14 @@
       <h2 id="evolution-title">Technical evolution</h2>
       <ol class="timeline">
         <li>
-          <p class="timeline-date">2009–2014</p>
-          <h3>Electronics &amp; robotics</h3>
-          <p>C++ and embedded systems. Two first-place finishes in line following at the Robotics Contest of Mayab.</p>
+          <p class="timeline-date">2024–Present</p>
+          <h3>Playwright &amp; AI</h3>
+          <p>Python automation, AI red teaming, tool-call contracts and RAG evaluation.</p>
+        </li>
+        <li>
+          <p class="timeline-date">2019–2023</p>
+          <h3>Healthcare &amp; Kafka</h3>
+          <p>API contracts and data integrity across event-driven healthcare services.</p>
         </li>
         <li>
           <p class="timeline-date">2015–2018</p>
@@ -183,14 +205,9 @@
           <p>Reusable automation frameworks with Selenium, Cucumber and Java.</p>
         </li>
         <li>
-          <p class="timeline-date">2019–2023</p>
-          <h3>Fintech &amp; Kafka</h3>
-          <p>API contracts, payments and data integrity across event-driven services.</p>
-        </li>
-        <li>
-          <p class="timeline-date">2024–Present</p>
-          <h3>Playwright &amp; AI</h3>
-          <p>Python automation, tool-call contracts and systematic RAG evaluation.</p>
+          <p class="timeline-date">2009–2014</p>
+          <h3>Electronics &amp; robotics</h3>
+          <p>C++ and embedded systems. Two first-place finishes in line following at the Robotics Contest of Mayab.</p>
         </li>
       </ol>
     </section>
@@ -198,9 +215,12 @@
     <section class="wrap section" id="stack" aria-labelledby="stack-title">
       <h2 id="stack-title">Technical stack</h2>
       <dl class="stack-list">
-        <div><dt>API &amp; browser</dt><dd>Java (primary), REST Assured, Spring Boot, Selenium, Cucumber, Python, Playwright, Postman, SoapUI</dd></div>
-        <div><dt>Data &amp; delivery</dt><dd>Kafka, SQL, MongoDB, JMeter, Jenkins, GitHub, Maven, JFrog Artifactory, Cloud Foundry</dd></div>
-        <div><dt>Quality practice</dt><dd>Shift-left testing, BDD/TDD, CI/CD, Scrum, Kanban, Jira, Confluence</dd></div>
+        <div><dt>API &amp; browser</dt><dd>Java, REST Assured, Spring Boot, JUnit, TestNG, Cucumber, Selenium, Python, pytest, Playwright, Postman, SoapUI</dd></div>
+        <div><dt>Healthcare</dt><dd>HL7 FHIR, clinical data integration, pharmacogenetics, claims and billing</dd></div>
+        <div><dt>Data &amp; performance</dt><dd>Change Data Capture (CDC), Apache Kafka, data transformers, PostgreSQL, SQL, MongoDB, Apache JMeter</dd></div>
+        <div><dt>AI coding tools &amp; harnesses</dt><dd>Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Google Antigravity, Hermes Agent. I use them to draft test cases, refactor automation code and investigate failed CI runs.</dd></div>
+        <div><dt>CI/CD &amp; cloud</dt><dd>GitHub Actions, Jenkins, Maven, JFrog Artifactory, Cloudflare Pages, Cloudflare D1, Pivotal Cloud Foundry</dd></div>
+        <div><dt>Quality practice</dt><dd>Shift-left testing, BDD/TDD, Scrum, Kanban, Jira, Confluence</dd></div>
       </dl>
       <details class="section-details">
         <summary>Education, languages &amp; projects</summary>
@@ -230,7 +250,7 @@
         <h3>Frequently asked questions</h3>
         <details>
           <summary>What kinds of systems have you tested?</summary>
-          <p>Financial services APIs, large-scale healthcare platforms, and event-driven services built around Kafka.</p>
+          <p>Healthcare APIs for clinical records and pharmacogenetics, Kafka pipelines for data migrations, and services that handle claims and billing.</p>
         </details>
         <details>
           <summary>Are you open to remote work or travel?</summary>
@@ -242,7 +262,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>Emmanuel Gonzalez L.</span>
+        <span>Emmanuel González López</span>
       <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

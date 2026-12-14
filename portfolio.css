@@ -558,8 +558,12 @@ code {
   padding-block: 1.5rem;
 }
 
-.work-row {
-  padding-bottom: 0;
+.work-row:first-of-type {
+  padding-top: 0;
+}
+
+.work-row + .work-row {
+  border-top: 1px solid var(--line);
 }
 
 .work-row h3, .experience-row h3 {
