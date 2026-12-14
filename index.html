@@ -22,7 +22,8 @@
         <ul class="nav-list">
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#ai-quality-stack">AI quality</a></li>
+          <li><a href="#ai-quality-stack" aria-label="AI quality">AI<span class="nav-more">&nbsp;quality</span></a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -186,6 +187,46 @@
       </div>
     </section>
 
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Independent projects</h2>
+      <p class="project-intro">I used AI coding assistants to build these products, design regression tests and investigate failures.</p>
+      <div class="project-grid">
+        <article class="project">
+          <a class="project-title" href="https://somnera.emanuel2464.workers.dev/">
+            <img src="projects/somnera.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+            <p class="kicker">iOS &amp; watchOS</p>
+            <h3>Somnera <span aria-hidden="true">↗</span></h3>
+          </a>
+          <p>Somnera detects snoring on iPhone and pairs with Apple Watch. I used XCTest to check that live and offline processing select the same audio segments.</p>
+          <a class="project-store" href="https://apps.apple.com/us/app/somnera-snore-detector/id6780659696">View on the App Store <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <a class="project-title" href="https://www.obsidianheartstudio.com/">
+            <img src="projects/tzukan.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+            <p class="kicker">iOS &amp; Android / Open beta</p>
+            <h3>The Legend of Tzukan <span aria-hidden="true">↗</span></h3>
+          </a>
+          <p>I built this action RPG in Godot and tested recovery from interrupted saves. Vitest checks that importing beta access codes twice creates no duplicates.</p>
+        </article>
+        <article class="project">
+          <a class="project-title" href="https://somosardea.com.mx/">
+            <img src="projects/ardea.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+            <p class="kicker">Web / 3D configurator</p>
+            <h3>ARDEA <span aria-hidden="true">↗</span></h3>
+          </a>
+          <p>For a metalwork studio in Mérida, I built a 3D configurator that lets visitors preview a custom gate before requesting a quote.</p>
+        </article>
+        <article class="project">
+          <a class="project-title" href="https://grupo-arias-web.pages.dev/">
+            <img src="projects/grupo-arias.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+            <p class="kicker">Web / Construction</p>
+            <h3>Grupo Arias <span aria-hidden="true">↗</span></h3>
+          </a>
+          <p>I integrated a 3D house model into a Riviera Maya construction portfolio where visitors can explore residential and commercial projects.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap section" id="evolution" aria-labelledby="evolution-title">
       <h2 id="evolution-title">Technical evolution</h2>
       <ol class="timeline">
@@ -223,7 +264,7 @@
         <div><dt>Quality practice</dt><dd>Shift-left testing, BDD/TDD, Scrum, Kanban, Jira, Confluence</dd></div>
       </dl>
       <details class="section-details">
-        <summary>Education, languages &amp; projects</summary>
+        <summary>Education, languages &amp; earlier projects</summary>
         <dl class="stack-list detail-list">
           <div><dt>Education</dt><dd>B.Sc. Electronics Engineering, Instituto Tecnológico de Mérida (2009–2014).</dd></div>
           <div><dt>Languages</dt><dd>Spanish (native), English (professional).</dd></div>
