@@ -1,39 +1,34 @@
-import puppeteer from 'puppeteer';
-import path from 'path';
-import { fileURLToPath } from 'url';
+// Generate both formats from the same resume, independently of the web portfolio.
+// Run with Node.js and LibreOffice on PATH, or set SOFFICE to the executable.
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { homedir, tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { filename, namedClient, root, writeResume } from './generate_docx.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const htmlPath = path.join(__dirname, 'index.html');
-const pdfPath = path.join(__dirname, 'Emmanuel_Gonzalez_Antigravity_CV.pdf');
-
-(async () => {
-  console.log('🚀 Launching browser...');
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
-  });
-
-  const page = await browser.newPage();
-
-  console.log('📄 Loading CV HTML...');
-  await page.goto(`file://${htmlPath}`, { waitUntil: 'networkidle0', timeout: 30000 });
-
-  // Wait for fonts to load
-  await page.evaluateHandle('document.fonts.ready');
-  console.log('✅ Fonts loaded');
-
-  // Wait an extra moment for any animations to settle
-  await new Promise(r => setTimeout(r, 1500));
-
-  console.log('🖨️  Generating PDF...');
-  await page.pdf({
-    path: pdfPath,
-    format: 'A4',
-    printBackground: true,
-    preferCSSPageSize: true,
-    margin: { top: '10mm', right: '10mm', bottom: '10mm', left: '10mm' }
-  });
-
-  console.log(`✅ PDF saved to: ${pdfPath}`);
-  await browser.close();
-})();
+const bundledOffice = path.join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/soffice');
+const office = process.env.SOFFICE || (existsSync(bundledOffice) ? bundledOffice : 'soffice');
+const work = await mkdtemp(path.join(tmpdir(), 'qa-resume-'));
+try {
+  const docx = await writeResume();
+  const pdf = path.join(work, filename + '.pdf');
+  const output = path.join(root, 'output', 'pdf', filename + '.pdf');
+  execFileSync(office, [
+    '-env:UserInstallation=' + pathToFileURL(path.join(work, 'office')).href,
+    '--headless', '--convert-to', 'pdf:writer_pdf_Export:{"UseTaggedPDF":{"type":"boolean","value":"true"}}',
+    '--outdir', work, docx,
+  ], { timeout: 90000 });
+  await mkdir(path.dirname(output), { recursive: true });
+  // The page links directly to the Healthcare PDF. Keep application aliases separate.
+  await copyFile(pdf, output);
+  if (!namedClient) {
+    await copyFile(pdf, path.join(root, 'Emmanuel_Gonzalez_Antigravity_CV.pdf'));
+    await copyFile(pdf, path.join(root, 'Emmanuel_Gonzalez_RESUME.pdf'));
+  }
+  console.log(docx);
+  console.log(output);
+} finally {
+  await rm(work, { recursive: true, force: true });
+}
