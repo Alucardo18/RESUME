@@ -273,7 +273,7 @@ dialog th, dialog td { border-bottom: 1px solid var(--line); padding-block: .45r
 dialog th { font-weight: 500; }
 dialog thead th { color: var(--muted); }
 dialog td:last-child, dialog th:last-child { text-align: right; }
-dialog pre, .sample-data pre { white-space: pre-wrap; font: .9rem/1.6 var(--mono); overflow-wrap: anywhere; }
+dialog pre { white-space: pre-wrap; font: .9rem/1.6 var(--mono); overflow-wrap: anywhere; }
 dialog pre { font-size: .8rem; padding: 1rem; background: #0e2034; }
 .source-callout { padding-top: 1rem; border-top: 1px solid var(--line); }
 .source-callout a { color: var(--accent); font-weight: 600; }
@@ -424,12 +424,13 @@ details > p, .job ul { color: var(--muted); padding-block: .2rem 1rem; }
   width: 100%;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  min-height: 3.95rem;
+  min-height: 5.1rem;
   font-size: 1.06rem;
   font-weight: 530;
   gap: .75rem;
   text-align: left;
 }
+.ai-methods small { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; }
 .ai-methods button:last-child { border-bottom: 1px solid var(--line); }
 .ai-methods button .icon { opacity: 0; }
 .ai-methods button:hover, .ai-methods button[aria-pressed="true"] { color: var(--accent); }
@@ -443,12 +444,30 @@ details > p, .job ul { color: var(--muted); padding-block: .2rem 1rem; }
 .sample { padding: clamp(1.25rem,2.4vw,2.25rem); }
 .sample h4 { font-size: 1.35rem; }
 #sample-rule { margin-top: .75rem; color: var(--muted); }
-.sample-data { background: #081727; padding: 1rem 1.15rem; border-radius: .3rem; margin-block: 1.4rem; }
-.sample-data .eyebrow { font-size: .72rem; color: var(--muted); margin-bottom: .5rem; }
-.sample-data pre { color: var(--mint); }
-.sample-actions { gap: .6rem 1.25rem; }
+.sample-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #081727;
+  margin-block: 1.3rem;
+  border-radius: .45rem;
+}
+.sample-comparison > div { padding: 1.05rem 1.25rem; }
+.sample-comparison > div + div { border-left: 1px solid var(--line); }
+.sample-comparison .eyebrow { font-size: .75rem; color: var(--muted); margin-bottom: .5rem; }
+.sample-comparison dd { line-height: 1.4; font-weight: 530; }
+.sample-actions { gap: .8rem 1.15rem; min-height: 3.4rem; }
 .sample-actions .button { flex-shrink: 0; }
-.sample-actions p { font-size: .94rem; line-height: 1.45; }
+.sample-actions p { font-size: .94rem; line-height: 1.45; scroll-margin-bottom: 1.5rem; }
+.sample-actions p:empty { display: none; }
+.eval-details { border-top: 1px solid var(--line); margin-top: 1.25rem; }
+.eval-details summary { font-size: .88rem; padding-top: .7rem; color: var(--muted); }
+.eval-details p { padding-top: .65rem; font-size: .94rem; }
+.sample-data { display: grid; gap: .7rem; font-size: .88rem; }
+.sample-data > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .5rem; }
+.sample-data dt { color: var(--muted); }
+.sample-data code { overflow-wrap: anywhere; }
+.lab-resources { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 1rem; }
+.lab-resources .source-details:not([open]) { margin-top: .6rem; }
 .lab .button { min-height: 2.85rem; padding-inline: 1.1rem; font-size: .92rem; }
 .lab-note { margin-top: 1.3rem; font-size: .88rem; color: var(--muted); }
 code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhere; }
@@ -674,6 +693,7 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
   .toolkit { display: block; }
   .toolkit h2 { margin-bottom: 2rem; max-width: none; }
   .sample-actions { flex-wrap: wrap; }
+  .sample-comparison > div { padding: 1rem; }
 }
 @media (max-width: 48rem) {
   :root { --gutter: max(1.2rem,5vw); --header: 4.25rem; --section: clamp(3.25rem, 9vw, 4.75rem); }
@@ -751,7 +771,7 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
   }
   .ai-methods button[aria-pressed="true"] { border-color: var(--accent); background: #12313f; }
   .ai-methods button .icon { display: none; }
-  .sample-actions p { min-height: 2.95em; }
+  .sample-actions p { min-height: 0; }
   .bdd-panes { grid-template-columns: 1fr; }
   .bdd-pane + .bdd-pane { border-left: 0; }
   .feature-source, .demo-console { height: 13.7rem; }
@@ -761,6 +781,10 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
 }
 
 @media (max-width: 37.5rem) {
+  .lab { padding-block: 2.1rem; }
+  .lab-intro { gap: .65rem; margin-bottom: 1rem; }
+  .lab-intro p, #sample-rule { line-height: 1.45; }
+  .ai-preview { gap: .8rem; }
   .profile { grid-template-columns: 1fr; }
   .bio { display: block; min-width: 0; }
   .portrait-frame { grid-column: 1; grid-row: 1; margin: 0 0 2rem; gap: .7rem; width: 100%; }
@@ -778,8 +802,16 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
   .project-tabs button span { font-size: .72rem; }
   .sample { padding: 1.1rem; }
   .sample h4 { font-size: 1.2rem; }
-  .sample-data { padding: 1rem; }
-  .sample-data pre { font-size: .82rem; }
+  .sample-data > div { grid-template-columns: 1fr; gap: .2rem; }
+  .ai-methods small { display: none; }
+  .sample-comparison { grid-template-columns: 1fr; margin-block: 1rem; }
+  .sample-comparison > div { padding: .85rem 1rem; }
+  .sample-comparison > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .sample-comparison .eyebrow { margin-bottom: .3rem; }
+  .sample-actions { display: grid; grid-template-columns: 1fr; min-height: 0; }
+  .sample-actions .button { width: 100%; }
+  .eval-details { margin-top: 1rem; }
+  .lab-resources .source-details:not([open]) { margin-top: 0; }
   .report-heading, .report-footer, .bdd-pane h5, .feature-source, .demo-console { padding-inline: .85rem; }
   .footer-row { font-size: .85rem; }
 }
@@ -794,7 +826,7 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
   .lab-switch { margin-top: 1.25rem; border-bottom: 1px solid var(--line); }
   .runner-controls .button { width: 100%; }
   .ai-methods button, .ai-methods button:last-child { font-size: .83rem; padding-inline: .2rem; }
-  .lab-demo { scroll-margin-top: 9rem; }
+  .lab-demo { scroll-margin-top: 9rem; padding-top: 1.25rem; }
   .report-footer, .feature-source, .demo-console { font-size: .77rem; }
   dialog table { font-size: .74rem; }
   .profile-links, .contact-links { column-gap: .9rem; }
@@ -815,7 +847,6 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
   .profile-links { column-gap: .8rem; }
   .job header p { font-size: .78rem; }
   .project-tabs button { font-size: .92rem; }
-  .sample-actions p { min-height: 4.35em; }
   .footer-row { font-size: .78rem; }
   dialog table { font-family: "DM Sans", sans-serif; }
   dialog td, dialog th { padding-right: .38rem; }
