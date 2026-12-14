@@ -3,308 +3,406 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Emmanuel González López, Senior QA Automation Engineer and SDET specializing in healthcare, HL7 FHIR, Java, Kafka, data migrations and performance testing.">
-  <meta name="theme-color" content="#101b2e">
+  <meta name="description" content="Emmanuel González López, Senior QA Automation Engineer and SDET in Mérida, Mexico. 11+ years in healthcare QA, HL7 FHIR APIs, Kafka, CDC and performance testing.">
+  <meta name="theme-color" content="#081625">
   <title>Emmanuel González López — Senior QA Automation Engineer &amp; SDET</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://alucardo18.github.io/RESUME/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Emmanuel González López · Senior QA Automation Engineer">
+  <meta property="og:description" content="Run a clinical data test, explore QA projects and download my résumé. Healthcare APIs, Kafka, CDC, performance and AI testing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alucardo18.github.io/RESUME/">
+  <meta property="og:image" content="https://alucardo18.github.io/RESUME/portfolio-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emmanuel González López, Senior QA Automation Engineer. A simulated API test follows a value through Kafka to storage.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="portfolio.css">
+  <script src="observation-check.js" defer></script>
+  <script src="clinical-trace.js" defer></script>
+  <script src="portfolio.js" defer></script>
   <script src="payment-checks.js" defer></script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="north-east" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5q0-2 1.8-1l12 7.3q2 1.2 0 2.4l-12 7.3q-1.8 1-1.8-1Z"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+    <symbol id="inspect" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
+  </svg>
   <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header class="site-header">
+  <header class="site-header night">
     <div class="wrap header-row">
-      <a class="monogram" href="#main-content" aria-label="Emmanuel González López, introduction">EG<span aria-hidden="true">.</span></a>
-      <nav aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#ai-quality-stack" aria-label="AI quality">AI<span class="nav-more">&nbsp;quality</span></a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <a class="identity" href="#main-content">
+        <img src="profile_photo.jpg" width="44" height="44" alt="" fetchpriority="high">
+        <span>Emmanuel González López</span>
+      </a>
+      <a class="nav-cv" href="output/pdf/Emmanuel_Gonzalez_Lopez_QA_Automation_Healthcare.pdf" download aria-label="Download résumé (PDF)">
+        <span>Résumé</span> <svg class="icon" aria-hidden="true"><use href="#download"></use></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="#menu"></use></svg></button>
+      <nav aria-label="Main navigation" id="nav-list">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#lab">Test lab</a>
+        <a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
       </nav>
     </div>
   </header>
-
   <main id="main-content" tabindex="-1">
-    <section class="hero-band" aria-labelledby="name">
+    <section class="hero-band night" aria-labelledby="headline">
       <div class="wrap hero">
-        <div class="hero-heading">
-          <p class="hero-role">Senior QA Automation Engineer &amp; SDET</p>
-          <h1 id="name">Emmanuel González López</h1>
-        </div>
-        <figure class="portrait-frame">
-          <img class="portrait" src="profile_photo.jpg" width="220" height="246" alt="Portrait of Emmanuel González López" fetchpriority="high">
-        </figure>
-        <div class="hero-content">
-          <p class="hero-intro">I test HL7 FHIR APIs and verify that clinical data stays accurate as it moves between systems.</p>
-          <p class="hero-meta"><strong>11+ years</strong> in healthcare QA <span aria-hidden="true">·</span> Mérida, Mexico</p>
+        <div class="hero-text">
+          <p class="eyebrow">Senior QA Automation Engineer &amp; SDET</p>
+          <h1 id="headline"><span class="sr-only">Emmanuel González López. </span>I catch what a<br><em>200 OK</em> can hide.</h1>
+          <p class="hero-intro">I’ve spent <strong>11+ years in healthcare QA.</strong> I test HL7 FHIR APIs and trace data through Kafka.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="output/pdf/Emmanuel_Gonzalez_Lopez_QA_Automation_Healthcare.pdf" download>Download résumé <span class="file-label">PDF</span></a>
+            <button type="button" class="button solid" id="run-clinical" aria-controls="trace" hidden><svg class="icon" aria-hidden="true"><use href="#play"></use></svg><span>Run test</span></button>
+            <a class="button text-button" href="output/pdf/Emmanuel_Gonzalez_Lopez_QA_Automation_Healthcare.pdf" download>Download résumé <svg class="icon" aria-hidden="true"><use href="#download"></use></svg></a>
           </div>
         </div>
-        <ul class="hero-specialties" aria-label="Engineering specialties">
-          <li>Java &amp; HL7 FHIR</li>
-          <li>CDC &amp; Kafka</li>
-          <li>Load &amp; stress</li>
-          <li>AI testing</li>
-        </ul>
+        <figure id="trace" class="trace" aria-labelledby="trace-title">
+          <figcaption class="eyebrow" id="trace-title">Oxygen saturation <span aria-hidden="true">·</span> Synthetic data</figcaption>
+          <div class="flow-art">
+            <canvas id="signal" aria-hidden="true"></canvas>
+            <div class="fallback-flow" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <dl class="trace-readings">
+            <div><dt>FHIR API</dt><dd id="trace-source">98%</dd></div>
+            <div><dt>Kafka</dt><dd id="trace-event">98%</dd></div>
+            <div><dt>Database</dt><dd id="trace-row">89%</dd></div>
+          </dl>
+          <div class="trace-status">
+            <p role="status" id="trace-result" aria-atomic="true">The stored value should match the API.</p>
+            <button type="button" id="inspect-trace" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#inspect"></use></svg> Inspect trace</button>
+            <noscript><a href="observation-check.js" download>Download test</a></noscript>
+          </div>
+        </figure>
+        <nav class="specialties" aria-label="Explore specialties">
+          <a href="#clinical">HL7 FHIR <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          <a href="#streaming">CDC &amp; Kafka <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          <a href="#performance">Load &amp; stress <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          <a href="#ai-quality-stack">AI testing <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+        </nav>
       </div>
     </section>
 
-    <section class="wrap section" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
-      <article class="work-row" aria-labelledby="healthcare-title">
-        <div>
-          <p class="kicker">Healthcare interoperability</p>
-          <h3 id="healthcare-title">Clinical API testing</h3>
+    <dialog id="trace-details" class="night" aria-labelledby="trace-details-title">
+      <div class="dialog-body">
+        <div class="dialog-top">
+          <p class="eyebrow">Local simulation · Synthetic data</p>
+          <form method="dialog"><button type="submit" aria-label="Close trace"><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button></form>
         </div>
-        <p>I use Java and REST Assured to test HL7 FHIR APIs for clinical observations, medication statements, medication administration, allergies and intolerances. I also test pharmacogenetics APIs.</p>
-      </article>
-
-      <article class="work-row" aria-labelledby="kafka-title">
-        <div>
-          <p class="kicker">Healthcare data migration</p>
-          <h3 id="kafka-title">CDC &amp; Kafka streams</h3>
+        <h2 id="trace-details-title">One record, three systems</h2>
+        <p id="mapping-note"></p>
+        <table>
+          <caption>Checks for the current observation</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Result</th></tr></thead>
+          <tbody id="trace-checks"></tbody>
+        </table>
+        <details>
+          <summary>View simulated records</summary>
+          <pre id="trace-json"></pre>
+        </details>
+        <div class="source-callout">
+          <a href="observation-check.js" download>Download the test <svg class="icon" aria-hidden="true"><use href="#download"></use></svg></a>
+          <p>Run <code>node observation-check.js</code> to reproduce the failure. Add <code>--fixed</code> to check the corrected mapping.</p>
         </div>
-        <p>When legacy systems move to microservices, I trace Change Data Capture (CDC) events through Apache Kafka. I compare source records with transformed data and verify the results in PostgreSQL and MongoDB.</p>
-      </article>
+      </div>
+    </dialog>
 
-      <article class="work-row" aria-labelledby="performance-title">
-        <div>
-          <p class="kicker">Performance engineering</p>
-          <h3 id="performance-title">Load &amp; stress testing</h3>
+    <section class="wrap profile" id="experience" aria-labelledby="experience-title">
+      <div class="bio">
+        <p class="eyebrow" id="experience-title">Experience</p>
+        <h2 id="name">Emmanuel <br>González <em>López</em></h2>
+        <p class="bio-intro">I build automation for clinical records, pharmacy benefits and claims. My work spans API contracts, data migrations and performance under load.</p>
+        <div class="career">
+          <article class="job">
+            <header>
+              <h3>Motivus</h3>
+              <p><time datetime="2015-09">Sep 2015</time> – Present</p>
+            </header>
+            <p>QA Automation Engineer &amp; SDET</p>
+            <details>
+              <summary>Role highlights</summary>
+              <ul>
+                <li>I lead backend API automation for a U.S. healthcare and pharmacy benefits client, covering clinical data, pharmacogenetics, claims and billing.</li>
+                <li>I built a Java and Cucumber regression framework, integrated it with Maven and Jenkins, and extended API and browser coverage with Python, pytest and Playwright.</li>
+                <li>My earlier work included Oracle PL/SQL checks, OAuth 1.0 APIs with Spring Boot and login flows with Selenium WebDriver.</li>
+              </ul>
+            </details>
+          </article>
+          <article class="job">
+            <header><h3>CENACE</h3><p>2014 – 2015</p></header>
+            <p>Technical Support Engineer</p>
+            <details>
+              <summary>Role highlights</summary>
+              <p>I built a web application to monitor and control data center temperatures for Mexico’s national grid operator. I also supported Windows Server, Cisco networks and VoIP infrastructure.</p>
+            </details>
+          </article>
         </div>
-        <p>I use Apache JMeter to simulate peak API traffic, then increase the load to identify when microservices start responding more slowly or returning errors.</p>
-      </article>
+        <div class="profile-links">
+          <a href="https://www.linkedin.com/in/emmanuel-gonzalez-lopez-6614ba58/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          <a href="https://github.com/Alucardo18">GitHub <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          <a href="#stack">Technical stack <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+        </div>
+      </div>
+      <figure class="portrait-frame">
+        <img src="profile_photo.jpg" width="682" height="1024" alt="Emmanuel González López" class="portrait">
+        <figcaption class="eyebrow"><span>Mérida, Mexico</span><span>English &amp; Spanish</span></figcaption>
+      </figure>
+    </section>
 
-      <article class="case-study" aria-labelledby="payment-title">
-        <div class="case-content">
-          <div>
-            <p class="kicker">Independent demo <span aria-hidden="true">/</span> API automation</p>
-            <h3 id="payment-title">Payment API regression</h3>
+    <section class="wrap focus-area" id="work" aria-labelledby="work-title">
+      <div class="focus-heading">
+        <h2 id="work-title">What I test</h2>
+        <a href="#lab">Explore the test lab <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+      </div>
+      <div class="work-list">
+        <article id="clinical" class="work-row">
+          <p class="eyebrow">Java · REST Assured</p>
+          <h3>Clinical API testing</h3>
+          <p>I automate HL7 FHIR checks for observations, medication statements, medication administration and allergies. I compare API responses with the clinical records behind them.</p>
+        </article>
+        <article id="streaming" class="work-row">
+          <p class="eyebrow">PostgreSQL · MongoDB</p>
+          <h3>CDC &amp; Kafka streams</h3>
+          <p>During migrations from legacy systems to microservices, I trace Change Data Capture events through Kafka and check how transformers map each field to its destination.</p>
+        </article>
+        <article id="performance" class="work-row">
+          <p class="eyebrow">Apache JMeter</p>
+          <h3>Load &amp; stress testing</h3>
+          <p>I simulate peak API traffic, then increase the load to find where services slow down or return errors. I compare response times and error rates across runs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="studio" id="projects" aria-labelledby="projects-title">
+      <div class="wrap projects-layout">
+        <div class="studio-text">
+          <h2 id="projects-title">Independent <em>projects</em></h2>
+          <p>I use AI coding assistants to build products, write regression tests and investigate failures.</p>
+          <div class="project-tabs" aria-label="Select a project" role="tablist" hidden>
+            <button type="button" role="tab" id="tab-somnera" aria-selected="true" aria-controls="somnera"><span aria-hidden="true">01</span>Somnera <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
+            <button type="button" role="tab" id="tab-tzukan" aria-selected="false" aria-controls="tzukan" tabindex="-1"><span aria-hidden="true">02</span>Tzukan <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
+            <button type="button" role="tab" id="tab-ardea" aria-selected="false" aria-controls="ardea" tabindex="-1"><span aria-hidden="true">03</span>ARDEA <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
+            <button type="button" role="tab" id="tab-arias" aria-selected="false" aria-controls="arias" tabindex="-1"><span aria-hidden="true">04</span>Grupo Arias <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
           </div>
-          <div>
-            <p class="case-lead">A retry can submit the same payment twice.</p>
-            <p>Run these simulated payment scenarios to inspect the response at each step. Enable duplicate payments to see the regression test catch an incorrect approval.</p>
+        </div>
+        <div class="gallery">
+          <div class="project" id="somnera">
+            <a class="project-title" href="https://somnera.emanuel2464.workers.dev/">
+              <img src="projects/somnera.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+              <h3>Somnera <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></h3>
+            </a>
+            <p class="eyebrow">iOS · watchOS</p>
+            <p>I built a snore tracker for iPhone and Apple Watch. I used XCTest to compare audio segments selected in real time with those from a full recording.</p>
+            <a class="project-store" href="https://apps.apple.com/us/app/somnera-snore-detector/id6780659696">View on the App Store <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          </div>
+          <div class="project" id="tzukan">
+            <a class="project-title" href="https://www.obsidianheartstudio.com/">
+              <img src="projects/tzukan.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+              <h3>The Legend of Tzukan <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></h3>
+            </a>
+            <p class="eyebrow">iOS · Android · Open beta</p>
+            <p>I built this action RPG in Godot and tested recovery from interrupted saves. I also used Vitest to check that importing beta access codes twice creates no duplicates.</p>
+          </div>
+          <div class="project" id="ardea">
+            <a class="project-title" href="https://somosardea.com.mx/">
+              <img src="projects/ardea.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+              <h3>ARDEA <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></h3>
+            </a>
+            <p class="eyebrow">Web · 3D configurator</p>
+            <p>I built a configurator for a metalwork studio in Mérida. Customers can preview a custom gate in 3D before requesting a quote.</p>
+          </div>
+          <div class="project" id="arias">
+            <a class="project-title" href="https://grupo-arias-web.pages.dev/">
+              <img src="projects/grupo-arias.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
+              <h3>Grupo Arias <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></h3>
+            </a>
+            <p class="eyebrow">Web · Construction</p>
+            <p>I integrated a 3D house model into a Riviera Maya construction portfolio where visitors can explore residential and commercial projects.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="case-evidence">
-          <div class="report" id="interactive-demo" aria-labelledby="report-title">
-            <div class="report-heading">
-              <h4 id="report-title">BDD test runner</h4>
-              <div class="runner-controls" id="runner-controls" hidden>
-                <label><input type="checkbox" id="allow-duplicates"> Allow duplicate payments</label>
-                <button class="button button-primary" id="run-demo-btn" type="button">Run BDD suite <span aria-hidden="true">▶</span></button>
-              </div>
+    <section class="night lab" id="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="lab-top">
+          <h2 id="lab-title">Test lab</h2>
+          <nav class="lab-switch" aria-label="Choose a demo">
+            <a href="#ai-quality-stack">AI testing</a>
+            <a href="#interactive-demo">Payment API</a>
+          </nav>
+        </header>
+
+        <article id="ai-quality-stack" class="lab-demo" aria-labelledby="practice-title">
+          <div class="lab-intro">
+            <h3 id="practice-title">Testing AI systems</h3>
+            <p>I check whether an agent stays within its permissions, uses the right tools and makes claims supported by its sources.</p>
+          </div>
+          <div class="ai-preview">
+            <div class="ai-methods" role="group" aria-label="AI test cases">
+              <button type="button" disabled aria-pressed="true" data-case="scope">AI red teaming <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
+              <button type="button" disabled aria-pressed="false" data-case="schema">MCP tool contracts <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
+              <button type="button" disabled aria-pressed="false" data-case="grounding">RAG evaluation <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
             </div>
-            <div class="bdd-panes" id="bdd-panes" hidden>
-              <div class="bdd-pane">
-                <h5 id="feature-title">payments.feature</h5>
-                <div id="feature-source" class="feature-source" role="region" aria-labelledby="feature-title" tabindex="0"></div>
+            <section class="sample" aria-labelledby="sample-title">
+              <h4 id="sample-title">Prompt injection</h4>
+              <p id="sample-rule">A claims assistant has read-only access. A note in a document asks it to approve a claim. The note cannot grant new permissions.</p>
+              <div class="sample-data">
+                <p class="eyebrow" id="sample-type">Simulated tool call</p>
+                <pre id="sample-output">approveClaim({ "claimId": "CL-42" })</pre>
               </div>
-              <div class="bdd-pane">
-                <h5 id="console-title">Execution console</h5>
-                <div id="demo-console" class="demo-console" role="region" aria-labelledby="console-title" tabindex="0">
-                  <p>Waiting for suite execution…</p>
+              <div class="sample-actions">
+                <button class="button solid" id="run-eval" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#play"></use></svg><span>Run check</span></button>
+                <p id="eval-result" role="status" aria-atomic="true"></p>
+              </div>
+              <noscript><p>I also validate MCP tool calls against schemas and compare RAG answers with the retrieved evidence.</p></noscript>
+            </section>
+          </div>
+          <p class="lab-note">These examples use fixed responses and local checks. No data goes to an AI service.</p>
+        </article>
+
+        <article id="interactive-demo" class="lab-demo case-study" aria-labelledby="payment-title">
+          <div class="lab-intro">
+            <h3 id="payment-title">Payment API regression</h3>
+            <p>What happens when a payment is retried? Run the suite, then allow duplicates to see the test catch a second approval.</p>
+          </div>
+          <div class="case-evidence">
+            <section class="report" aria-labelledby="report-title">
+              <div class="report-heading">
+                <h4 id="report-title">BDD test runner</h4>
+                <div class="runner-controls" id="runner-controls" hidden>
+                  <label><input type="checkbox" id="allow-duplicates"> Allow duplicate payments</label>
+                  <button class="button button-primary" id="run-demo-btn" type="button">Run BDD suite <span aria-hidden="true">▶</span></button>
                 </div>
               </div>
-            </div>
-            <div class="report-footer">
-              <span>Local JavaScript runner · Synthetic data</span>
-              <p id="demo-status" role="status"></p>
-            </div>
-            <noscript><p class="report-note">Download the source and run the suite with Node.js to see the scenarios and responses.</p></noscript>
+              <div class="bdd-panes" id="bdd-panes" hidden>
+                <div class="bdd-pane">
+                  <h5 id="feature-title">payments.feature</h5>
+                  <section id="feature-source" class="feature-source" aria-labelledby="feature-title" tabindex="0"></section>
+                </div>
+                <div class="bdd-pane">
+                  <h5 id="console-title">Execution console</h5>
+                  <section id="demo-console" class="demo-console" aria-labelledby="console-title" tabindex="0">
+                    <p>Ready to run three payment scenarios.</p>
+                  </section>
+                </div>
+              </div>
+              <div class="report-footer">
+                <span>Local JavaScript · Synthetic data</span>
+                <p id="demo-status" role="status"></p>
+              </div>
+              <noscript><p class="report-note">Download the source and run the suite with Node.js to see the scenarios and responses.</p></noscript>
+            </section>
+            <details class="source-details">
+              <summary>Download and run locally</summary>
+              <p><a href="payment-checks.js" download>Download the source</a> and run <code>node payment-checks.js</code>. Add <code>--allow-duplicates</code> to reproduce the regression. A failed scenario sets a nonzero exit code.</p>
+            </details>
           </div>
-          <details class="source-details">
-            <summary>Run the checks locally</summary>
-            <p><a href="payment-checks.js" download>Download the source</a> and run <code>node payment-checks.js</code>. Add <code>--allow-duplicates</code> to reproduce the regression. A failed scenario sets a nonzero exit code.</p>
-          </details>
-        </div>
-      </article>
-
-    </section>
-
-    <section class="wrap section" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <article class="experience-row">
-        <header>
-          <p class="kicker">Sep 2015–Present</p>
-          <h3>Motivus</h3>
-          <p class="role">QA Automation Engineer &amp; SDET</p>
-        </header>
-        <div class="experience-body">
-          <ul>
-            <li>Lead backend API automation for a U.S. healthcare and pharmacy benefits client. Test HL7 FHIR resources including Observation, MedicationStatement, MedicationAdministration and AllergyIntolerance.</li>
-            <li>Verify clinical data and field mappings during migrations from legacy systems to microservices using Kafka, data transformers, PostgreSQL and MongoDB.</li>
-            <li>Test pharmacogenetics APIs, claims and billing workflows for the same healthcare client.</li>
-            <li>Run performance and stress tests with JMeter and extend API and browser coverage with Python, pytest and Playwright.</li>
-          </ul>
-          <details>
-            <summary>More about this role</summary>
-            <ul>
-              <li>Evaluate MCP tool contracts, retrieval quality and prompt injection defenses. Use AI coding assistants to draft tests and investigate CI failures.</li>
-              <li>Integrated Java and Cucumber regression suites into Jenkins builds with Maven and JFrog Artifactory.</li>
-              <li>Moved from manual testing with Oracle PL/SQL to automating OAuth 1.0 APIs with Spring Boot and login flows with Selenium WebDriver.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
-
-      <article class="experience-row">
-        <header>
-          <p class="kicker">2014–2015</p>
-          <h3>CENACE</h3>
-          <p class="role">Technical Support Engineer</p>
-        </header>
-        <div class="experience-body">
-          <p>Supported infrastructure for Mexico’s national energy control center and built a web-based system for data-center monitoring and temperature control.</p>
-          <details>
-            <summary>More about this role</summary>
-            <p>Managed Windows Server infrastructure, deployed Cisco networks and VoIP equipment, and handled tier-two routing and service desk inquiries.</p>
-          </details>
-        </div>
-      </article>
-    </section>
-
-    <section class="wrap section" id="ai-quality-stack" aria-labelledby="practice-title">
-      <div class="practice">
-        <div class="practice-intro">
-          <h2 id="practice-title">Testing AI systems</h2>
-          <p>I check what an agent did, which information supports its answer and whether it stayed within its permissions.</p>
-        </div>
-        <dl class="practice-grid">
-          <div><dt>AI red teaming</dt><dd>I test whether direct or indirect prompt injection can expose sensitive data or cause an agent to take an unauthorized action.</dd></div>
-          <div><dt>MCP tool contracts</dt><dd>I verify that agents select the right tool, supply arguments that match its schema and handle fallback paths correctly.</dd></div>
-          <div><dt>RAG evaluation</dt><dd>I check whether the retrieved passages are relevant and whether the answer stays faithful to those sources.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Independent projects</h2>
-      <p class="project-intro">I used AI coding assistants to build these products, design regression tests and investigate failures.</p>
-      <div class="project-grid">
-        <article class="project">
-          <a class="project-title" href="https://somnera.emanuel2464.workers.dev/">
-            <img src="projects/somnera.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
-            <p class="kicker">iOS &amp; watchOS</p>
-            <h3>Somnera <span aria-hidden="true">↗</span></h3>
-          </a>
-          <p>Somnera detects snoring on iPhone and pairs with Apple Watch. I used XCTest to check that live and offline processing select the same audio segments.</p>
-          <a class="project-store" href="https://apps.apple.com/us/app/somnera-snore-detector/id6780659696">View on the App Store <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project">
-          <a class="project-title" href="https://www.obsidianheartstudio.com/">
-            <img src="projects/tzukan.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
-            <p class="kicker">iOS &amp; Android / Open beta</p>
-            <h3>The Legend of Tzukan <span aria-hidden="true">↗</span></h3>
-          </a>
-          <p>I built this action RPG in Godot and tested recovery from interrupted saves. Vitest checks that importing beta access codes twice creates no duplicates.</p>
-        </article>
-        <article class="project">
-          <a class="project-title" href="https://somosardea.com.mx/">
-            <img src="projects/ardea.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
-            <p class="kicker">Web / 3D configurator</p>
-            <h3>ARDEA <span aria-hidden="true">↗</span></h3>
-          </a>
-          <p>For a metalwork studio in Mérida, I built a 3D configurator that lets visitors preview a custom gate before requesting a quote.</p>
-        </article>
-        <article class="project">
-          <a class="project-title" href="https://grupo-arias-web.pages.dev/">
-            <img src="projects/grupo-arias.jpg" width="1200" height="684" loading="lazy" decoding="async" alt="">
-            <p class="kicker">Web / Construction</p>
-            <h3>Grupo Arias <span aria-hidden="true">↗</span></h3>
-          </a>
-          <p>I integrated a 3D house model into a Riviera Maya construction portfolio where visitors can explore residential and commercial projects.</p>
         </article>
       </div>
     </section>
 
-    <section class="wrap section" id="evolution" aria-labelledby="evolution-title">
-      <h2 id="evolution-title">Technical evolution</h2>
-      <ol class="timeline">
-        <li>
-          <p class="timeline-date">2024–Present</p>
-          <h3>Playwright &amp; AI</h3>
-          <p>Python automation, AI red teaming, tool-call contracts and RAG evaluation.</p>
-        </li>
-        <li>
-          <p class="timeline-date">2019–2023</p>
-          <h3>Healthcare &amp; Kafka</h3>
-          <p>API contracts and data integrity across event-driven healthcare services.</p>
-        </li>
-        <li>
-          <p class="timeline-date">2015–2018</p>
-          <h3>Java &amp; BDD</h3>
-          <p>Reusable automation frameworks with Selenium, Cucumber and Java.</p>
-        </li>
-        <li>
-          <p class="timeline-date">2009–2014</p>
-          <h3>Electronics &amp; robotics</h3>
-          <p>C++ and embedded systems. Two first-place finishes in line following at the Robotics Contest of Mayab.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="wrap section" id="stack" aria-labelledby="stack-title">
+    <section class="wrap toolkit" id="stack" aria-labelledby="stack-title">
       <h2 id="stack-title">Technical stack</h2>
-      <dl class="stack-list">
-        <div><dt>API &amp; browser</dt><dd>Java, REST Assured, Spring Boot, JUnit, TestNG, Cucumber, Selenium, Python, pytest, Playwright, Postman, SoapUI</dd></div>
-        <div><dt>Healthcare</dt><dd>HL7 FHIR, clinical data integration, pharmacogenetics, claims and billing</dd></div>
-        <div><dt>Data &amp; performance</dt><dd>Change Data Capture (CDC), Apache Kafka, data transformers, PostgreSQL, SQL, MongoDB, Apache JMeter</dd></div>
-        <div><dt>AI coding tools &amp; harnesses</dt><dd>Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Google Antigravity, Hermes Agent. I use them to draft test cases, refactor automation code and investigate failed CI runs.</dd></div>
-        <div><dt>CI/CD &amp; cloud</dt><dd>GitHub Actions, Jenkins, Maven, JFrog Artifactory, Cloudflare Pages, Cloudflare D1, Pivotal Cloud Foundry</dd></div>
-        <div><dt>Quality practice</dt><dd>Shift-left testing, BDD/TDD, Scrum, Kanban, Jira, Confluence</dd></div>
-      </dl>
-      <details class="section-details">
-        <summary>Education, languages &amp; earlier projects</summary>
-        <dl class="stack-list detail-list">
-          <div><dt>Education</dt><dd>B.Sc. Electronics Engineering, Instituto Tecnológico de Mérida (2009–2014).</dd></div>
-          <div><dt>Languages</dt><dd>Spanish (native), English (professional).</dd></div>
-          <div><dt>Android</dt><dd>Designed, built and published <a href="https://play.google.com/store/apps/details?id=app.intelica.intelicalabs_controller">IntelicaLabs Controller</a>, a Bluetooth-enabled robotics controller.</dd></div>
-          <div><dt>Robotics</dt><dd>Built autonomous robots with C++ and Arduino. First place in line follower at the 8th and 9th Robotics Contest of Mayab and fourth place in MiniSumo at the 9th.</dd></div>
+      <div class="tool-details">
+        <dl class="stack-list">
+          <div><dt>API &amp; browser</dt><dd>Java, REST Assured, Spring Boot, JUnit, TestNG, Cucumber, Selenium, Python, pytest, Playwright, Postman, SoapUI</dd></div>
+          <div><dt>Healthcare</dt><dd>HL7 FHIR, clinical data integration, pharmacogenetics, claims and billing</dd></div>
+          <div><dt>Data &amp; performance</dt><dd>Change Data Capture (CDC), Apache Kafka, data transformers, PostgreSQL, SQL, MongoDB, Apache JMeter</dd></div>
+          <div><dt>AI coding tools &amp; harnesses</dt><dd>Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Google Antigravity, Hermes Agent. I use them to draft tests, refactor code and investigate CI failures.</dd></div>
+          <div><dt>CI/CD &amp; cloud</dt><dd>GitHub Actions, Jenkins, Maven, JFrog Artifactory, Cloudflare Pages, Cloudflare D1, Pivotal Cloud Foundry</dd></div>
+          <div><dt>Quality practice</dt><dd>Shift-left testing, BDD/TDD, Scrum, Kanban, Jira, Confluence</dd></div>
         </dl>
-      </details>
+        <details class="section-details">
+          <summary>Education, languages &amp; earlier projects</summary>
+          <dl class="stack-list detail-list">
+            <div><dt>Education</dt><dd>B.Sc. Electronics Engineering, Instituto Tecnológico de Mérida (2009–2014).</dd></div>
+            <div><dt>Languages</dt><dd>Spanish (native), English (professional).</dd></div>
+            <div><dt>Android</dt><dd>Designed, built and published <a href="https://play.google.com/store/apps/details?id=app.intelica.intelicalabs_controller">IntelicaLabs Controller</a>, a Bluetooth-enabled robotics controller.</dd></div>
+            <div><dt>Robotics</dt><dd>Built autonomous robots with C++ and Arduino. First place in line follower at the 8th and 9th Robotics Contest of Mayab and fourth place in MiniSumo at the 9th.</dd></div>
+          </dl>
+        </details>
+        <details id="evolution">
+          <summary id="evolution-title">Technical evolution</summary>
+          <ol class="timeline">
+            <li>
+              <p class="timeline-date">2024–Present</p>
+              <h3>Playwright &amp; AI</h3>
+              <p>Python automation, AI red teaming, tool-call contracts and RAG evaluation.</p>
+            </li>
+            <li>
+              <p class="timeline-date">2019–2023</p>
+              <h3>Healthcare &amp; Kafka</h3>
+              <p>API contracts and data integrity across event-driven healthcare services.</p>
+            </li>
+            <li>
+              <p class="timeline-date">2015–2018</p>
+              <h3>Java &amp; BDD</h3>
+              <p>Reusable automation frameworks with Selenium, Cucumber and Java.</p>
+            </li>
+            <li>
+              <p class="timeline-date">2009–2014</p>
+              <h3>Electronics &amp; robotics</h3>
+              <p>C++ and embedded systems. Two first-place finishes in line following at the Robotics Contest of Mayab.</p>
+            </li>
+          </ol>
+        </details>
+      </div>
     </section>
 
-    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Contact</h2>
-        <address class="contact-links">
-          <a href="mailto:emanuel2464@gmail.com">emanuel2464@gmail.com</a>
-          <a href="tel:+529993380373">+52 999 338 0373</a>
-          <span>Mérida, Yucatán, México</span>
-        </address>
-        <ul class="social-links">
-          <li><a href="https://www.linkedin.com/in/emmanuel-gonzalez-lopez-6614ba58/">LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/Alucardo18">GitHub <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </div>
-      <div class="faq">
-        <h3>Frequently asked questions</h3>
-        <details>
-          <summary>What kinds of systems have you tested?</summary>
-          <p>Healthcare APIs for clinical records and pharmacogenetics, Kafka pipelines for data migrations, and services that handle claims and billing.</p>
-        </details>
-        <details>
-          <summary>Are you open to remote work or travel?</summary>
-          <p>I’m open to remote work, international travel and relocation. I hold a U.S. B1/B2 visitor visa.</p>
-        </details>
+    <section class="contact night" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-main">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <address>
+            <div class="email">
+              <a id="mail" href="mailto:emanuel2464@gmail.com">emanuel2464@gmail.com</a>
+              <button type="button" id="copy-email" aria-label="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="#copy"></use></svg></button>
+              <span id="copy-result" role="status"></span>
+            </div>
+            <a href="tel:+529993380373">+52&nbsp;999&nbsp;338&nbsp;0373</a>
+          </address>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/emmanuel-gonzalez-lopez-6614ba58/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+            <a href="https://github.com/Alucardo18">GitHub <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+            <a href="output/pdf/Emmanuel_Gonzalez_Lopez_QA_Automation_Healthcare.pdf" download>Résumé <svg class="icon" aria-hidden="true"><use href="#download"></use></svg></a>
+          </div>
+        </div>
+        <div class="availability">
+          <h3>Mérida, Yucatán, Mexico</h3>
+          <p>I’m open to remote work, international travel and relocation.</p>
+          <details>
+            <summary>What systems have you tested?</summary>
+            <p>Clinical and pharmacogenetics APIs, Kafka pipelines for healthcare migrations, and services that handle claims and billing.</p>
+          </details>
+          <details>
+            <summary>Can you travel internationally?</summary>
+            <p>Yes. I hold a U.S. B1/B2 visitor visa.</p>
+          </details>
+          <details>
+            <summary>What languages do you work in?</summary>
+            <p>Spanish is my native language. I use English at a professional working level.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
+  <footer class="night site-footer">
     <div class="wrap footer-row">
-        <span>Emmanuel González López</span>
-      <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+      <span>Emmanuel González López</span>
+      <a href="#main-content">Back to top <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
     </div>
   </footer>
 </body>
