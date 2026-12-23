@@ -145,7 +145,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 }
 .header-row { height: var(--header); border-bottom: 1px solid var(--line); }
 .identity { gap: .8rem; margin-right: auto; line-height: 1.1; letter-spacing: -.043em; font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 675; }
-.identity img { width: 2.6rem; height: 2.6rem; object-fit: cover; object-position: center 16%; border-radius: 50%; box-shadow: 0 0 0 1px #456076; }
 #nav-list { gap: clamp(1rem, 2.55vw, 2.5rem); }
 #nav-list a, .nav-cv { min-height: 2.75rem; gap: .4rem; font-weight: 500; font-size: .94rem; }
 #nav-list a:hover, .nav-cv:hover { color: var(--accent); }
@@ -773,7 +772,6 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
   .site-header:has(.menu-toggle[hidden]) { position: relative; }
   .header-row:has(.menu-toggle[hidden]) { height: auto; flex-wrap: wrap; padding-top: .65rem; }
   .identity { font-size: 1.02rem; gap: .55rem; }
-  .identity img { width: 2.2rem; height: 2.2rem; }
   .nav-cv { order: 0; margin-left: .35rem; min-width: 2.75rem; justify-content: center; }
   .nav-cv::before { display: none; }
   .nav-cv .icon { width: 1.3rem; height: 1.3rem; }
@@ -913,8 +911,6 @@ code { color: var(--accent); font: .94em/1.55 var(--mono); overflow-wrap: anywhe
 }
 @media (max-width: 23.5rem) {
   :root { --gutter: 1rem; }
-  .identity img { width: 1.9rem; height: 1.9rem; }
-  .identity { gap: .45rem; }
   .hero h1 { font-size: 10.75vw; }
   .hero-text .eyebrow { letter-spacing: 0; }
   .hero-actions { gap: .8rem; }

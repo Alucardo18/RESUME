@@ -2,6 +2,7 @@
 //   output/pdf/<name>.pdf       designed PDF with photo (resume-html.mjs, printed by Chrome)
 //   output/pdf/<name>_ATS.pdf   single column without photo (the DOCX through LibreOffice)
 //   output/docx/<name>.docx     ATS-friendly DOCX (generate_docx.mjs)
+// With RESUME_CLIENT='' the two root PDFs that job applications upload are copies of the ATS one.
 // Run with Node.js and LibreOffice on PATH, or set SOFFICE to the executable.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -66,8 +67,9 @@ try {
   const designed = path.join(outputDir, filename + '.pdf');
   await printDesigned(designed);
   if (!namedClient) {
-    await copyFile(designed, path.join(root, 'Emmanuel_Gonzalez_Antigravity_CV.pdf'));
-    await copyFile(designed, path.join(root, 'Emmanuel_Gonzalez_RESUME.pdf'));
+    // Job portals get the single column without photo; send the designed PDF to people.
+    await copyFile(ats, path.join(root, 'Emmanuel_Gonzalez_Antigravity_CV.pdf'));
+    await copyFile(ats, path.join(root, 'Emmanuel_Gonzalez_RESUME.pdf'));
   }
   console.log([designed, ats, docx].join('\n'));
 } finally {
