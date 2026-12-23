@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Emmanuel González López, Senior QA Automation Engineer and SDET. 11+ years in healthcare QA. Explore my Java and Cucumber experience and run API, FHIR and AI tests.">
+  <meta name="description" content="Emmanuel González López, QA Automation Lead and SDET. 11+ years in healthcare QA: API and Kafka testing, CI/CD and AI red teaming. Run my API, FHIR and AI tests.">
   <meta name="theme-color" content="#081625">
-  <title>Emmanuel González López — Senior QA Automation Engineer &amp; SDET</title>
+  <title>Emmanuel González López — QA Automation Lead &amp; SDET</title>
   <link rel="canonical" href="https://alucardo18.github.io/RESUME/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <meta property="og:title" content="Emmanuel González López · Senior QA Automation Engineer">
+  <meta property="og:title" content="Emmanuel González López · QA Automation Lead &amp; SDET">
   <meta property="og:description" content="Run a regression suite, trace a FHIR record through Kafka and test an AI assistant. See which checks catch each bug and verify the fix.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alucardo18.github.io/RESUME/">
   <meta property="og:image" content="https://alucardo18.github.io/RESUME/portfolio-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Emmanuel González López, Senior QA Automation Engineer. A simulated API test follows a value through Kafka to storage.">
+  <meta property="og:image:alt" content="Emmanuel González López, QA Automation Lead. A simulated API test follows a value through Kafka to storage.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="portfolio.css">
@@ -61,9 +61,15 @@
     <section class="hero-band night" aria-labelledby="headline">
       <div class="wrap hero">
         <div class="hero-text">
-          <p class="eyebrow">Senior QA Automation Engineer &amp; SDET</p>
+          <div class="hero-id">
+            <div class="hero-photo" aria-hidden="true"></div>
+            <div>
+              <p class="eyebrow">QA Automation Lead &amp; SDET</p>
+              <p class="hero-where">Mérida, Mexico · Open to remote work</p>
+            </div>
+          </div>
           <h1 id="headline"><span class="sr-only">Emmanuel González López. </span>I catch what a<br><em>200 OK</em> can hide.</h1>
-          <p class="hero-intro">I’ve spent <strong>11+ years in healthcare QA.</strong> I test HL7 FHIR APIs and trace data through Kafka.</p>
+          <p class="hero-intro">I’ve spent <strong>11+ years in healthcare QA.</strong> I lead HL7 FHIR API automation, trace data through Kafka, run regression in CI/CD and red team AI features.</p>
           <div class="hero-actions">
             <button type="button" class="button solid" id="run-clinical" aria-controls="trace" hidden><svg class="icon" aria-hidden="true"><use href="#play"></use></svg><span>Run test</span></button>
             <a class="button text-button" href="output/pdf/Emmanuel_Gonzalez_Lopez_QA_Automation_Healthcare.pdf" download>Download résumé <svg class="icon" aria-hidden="true"><use href="#download"></use></svg></a>
@@ -87,10 +93,11 @@
           </div>
         </figure>
         <nav class="specialties" aria-label="Explore specialties">
-          <a href="#clinical">HL7 FHIR <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
-          <a href="#streaming">CDC &amp; Kafka <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
-          <a href="#performance">Load &amp; stress <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
-          <a href="#ai-quality-stack">AI testing <svg class="icon" aria-hidden="true"><use href="#north-east"></use></svg></a>
+          <a href="#clinical"><strong>API</strong> <span>REST · HL7 FHIR · OAuth</span></a>
+          <a href="#streaming"><strong>Kafka</strong> <span>CDC, source to record</span></a>
+          <a href="#cicd"><strong>CI/CD</strong> <span>Jenkins · Maven regression</span></a>
+          <a href="#performance"><strong>Load</strong> <span>JMeter load &amp; stress</span></a>
+          <a href="#red-team"><strong>AI QA</strong> <span>Red teaming · MCP · RAG</span></a>
         </nav>
       </div>
     </section>
@@ -187,6 +194,21 @@
           <p class="eyebrow">Apache JMeter</p>
           <h3>Load &amp; stress testing</h3>
           <p>I simulate peak API traffic, then increase the load to find where services slow down or return errors. I compare response times and error rates across runs.</p>
+        </article>
+        <article id="cicd" class="work-row">
+          <p class="eyebrow">Jenkins · Maven</p>
+          <h3>CI/CD regression</h3>
+          <p>I built a Java and Cucumber framework whose regression suite runs in Jenkins with Maven. Artifacts live in JFrog Artifactory and code in GitHub.</p>
+        </article>
+        <article id="ai-assisted" class="work-row">
+          <p class="eyebrow">Claude Code · Copilot · Cursor</p>
+          <h3>AI-assisted testing</h3>
+          <p>I use AI coding assistants to draft tests, refactor automation code and investigate CI failures.</p>
+        </article>
+        <article id="red-team" class="work-row">
+          <p class="eyebrow">MCP · RAG</p>
+          <h3>AI red teaming</h3>
+          <p>I probe AI features for prompt injection, data leaks and unauthorized tool calls, validate MCP tool inputs and check answers against their sources. <a href="#ai-quality-stack">Try the checks</a></p>
         </article>
       </div>
     </section>
@@ -412,6 +434,7 @@
       <div class="tool-details">
         <dl class="stack-list">
           <div><dt>API &amp; browser</dt><dd>Java, REST Assured, Spring Boot, JUnit, TestNG, Cucumber, Selenium, Python, pytest, Playwright, Postman, SoapUI</dd></div>
+          <div><dt>AI testing</dt><dd>AI red teaming, prompt injection, MCP tool-call validation, RAG evaluation</dd></div>
           <div><dt>Healthcare</dt><dd>HL7 FHIR, clinical data integration, pharmacogenetics, claims and billing</dd></div>
           <div><dt>Data &amp; performance</dt><dd>Change Data Capture (CDC), Apache Kafka, data transformers, PostgreSQL, SQL, MongoDB, Apache JMeter</dd></div>
           <div><dt>AI coding tools &amp; harnesses</dt><dd>Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Google Antigravity, Hermes Agent. I use them to draft tests, refactor code and investigate CI failures.</dd></div>

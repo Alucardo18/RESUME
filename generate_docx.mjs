@@ -1,166 +1,209 @@
+// ATS-friendly DOCX: single column, no photo. Text comes from resume-content.mjs.
+// The designed PDF with photo lives in resume-html.mjs; generate_pdf.mjs builds both.
 import {
   AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel,
-  LevelFormat, Packer, Paragraph, TabStopType, TextRun, UnderlineType,
+  LevelFormat, Packer, Paragraph, ShadingType, Table, TableCell, TableLayoutType,
+  TableRow, TabStopType, TextRun, UnderlineType, WidthType,
 } from 'docx';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { filename, namedClient, resume } from './resume-content.mjs';
 
 export const root = path.dirname(fileURLToPath(import.meta.url));
-// The portfolio links to the Healthcare edition. RESUME_CLIENT='' rebuilds
-// the separate unnamed version for application tools without changing that link.
-const client = (process.env.RESUME_CLIENT ??
-  'Evernorth Health Services (The Cigna Group). The engagement began with Express Scripts.').trim();
-export const namedClient = Boolean(client);
-export const filename = 'Emmanuel_Gonzalez_Lopez_QA_Automation' + (namedClient ? '_Healthcare' : '');
-const author = 'Emmanuel González López';
-const role = 'Senior QA Automation Engineer & SDET';
-const portfolio = 'https://alucardo18.github.io/RESUME/';
+const { name: author, role, contacts } = resume;
+
 const font = 'Arial';
-const navy = '102840';
-const ink = '22354A';
-const blue = '075D79';
-const muted = '40576B';
+// Colors follow the portfolio: navy header, blue accent, mint highlight.
+const navy = '081625';
+const accent = '23489D';
+const mint = '76F3DE';
+const ink = '1B2A3D';
+const muted = '4A5A70';
+const rule = 'C3CEE0';
+const pale = 'EEF3FB';
+const white = 'FFFFFF';
+
 const pageWidth = 12240;
-const inset = 920;
+const side = 660;
+const textWidth = pageWidth - side * 2;
+const bodySize = 19;
 
 const run = (text, props = {}) => new TextRun({ text, font, ...props });
 const strong = text => run(text, { bold: true, color: navy });
-const link = (label, url, size = 20, bold = false) => new ExternalHyperlink({
+const link = (label, url, props = {}) => new ExternalHyperlink({
   link: url,
-  children: [run(label, { color: blue, size, bold, underline: { type: UnderlineType.SINGLE } })],
+  children: [run(label, { color: accent, underline: { type: UnderlineType.SINGLE }, ...props })],
 });
-function para(children, { before = 0, after = 0, line = 263, ...options } = {}) {
+
+function para(children, { before = 0, after = 0, line = 240, ...options } = {}) {
   const style = options.heading || options.numbering ? undefined : 'Normal';
   return new Paragraph({ children, style, keepLines: true, spacing: { before, after, line }, ...options });
 }
 
+// Header lines share shading and borders, so they render as one navy block.
+// Paragraphs (not a table) keep the name and contact details easy to parse.
+const edge = { style: BorderStyle.SINGLE, size: 2, color: navy, space: 9 };
+function band(children, options = {}) {
+  return para(children, {
+    shading: { type: ShadingType.CLEAR, color: 'auto', fill: navy },
+    border: { top: edge, bottom: edge, left: edge, right: edge },
+    indent: { left: 200, right: 200 },
+    ...options,
+  });
+}
+
+const separator = () => run('   |   ', { size: 17, color: '5B6B86' });
+const contact = (label, url, props = {}) =>
+  link(label, url, { size: 17, color: white, underline: { type: UnderlineType.NONE }, ...props });
+
+function highlights(items) {
+  const none = { style: BorderStyle.NONE, size: 0, color: white };
+  const gap = { style: BorderStyle.SINGLE, size: 36, color: white };
+  const width = Math.floor(textWidth / items.length);
+  return new Table({
+    width: { size: width * items.length, type: WidthType.DXA },
+    columnWidths: items.map(() => width),
+    layout: TableLayoutType.FIXED,
+    borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: gap },
+    rows: [new TableRow({
+      cantSplit: true,
+      children: items.map(([value, label], index) => new TableCell({
+        width: { size: width, type: WidthType.DXA },
+        shading: { type: ShadingType.CLEAR, color: 'auto', fill: pale },
+        borders: {
+          top: { style: BorderStyle.SINGLE, size: 20, color: accent }, bottom: none,
+          left: index ? gap : none, right: index < items.length - 1 ? gap : none,
+        },
+        margins: { top: 70, bottom: 70, left: 110, right: 50 },
+        children: [
+          para([run(value, { bold: true, size: 27, color: navy })]),
+          para([run(label, { size: 15, color: muted })], { before: 15 }),
+        ],
+      })),
+    })],
+  });
+}
+
 function section(text) {
-  return para([run(text.toUpperCase(), { size: 21, bold: true, color: blue, characterSpacing: 22 })], {
-    heading: HeadingLevel.HEADING_1, keepNext: true, before: 185, after: 115,
-    border: { bottom: { style: BorderStyle.SINGLE, size: 5, color: 'A2BDC9', space: 3 } },
+  return para([run(text.toUpperCase(), { size: 20, bold: true, color: accent, characterSpacing: 18 })], {
+    heading: HeadingLevel.HEADING_1, keepNext: true, before: 165, after: 80,
+    border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: rule, space: 2 } },
   });
 }
 
 function job(company, title, dates, before = 0) {
   return para([
-    run(company, { bold: true, size: 25, color: navy }),
-    run('   ' + title, { size: 22, color: ink }),
-    run('\t' + dates, { size: 20, bold: true, color: muted }),
+    run(company, { bold: true, size: 23, color: navy }),
+    run('  |  ' + title, { bold: true, size: 20, color: ink }),
+    run('\t' + dates, { bold: true, size: 18, color: muted }),
   ], {
-    heading: HeadingLevel.HEADING_2, keepNext: true, before, after: 75,
-    tabStops: [{ type: TabStopType.RIGHT, position: pageWidth - inset * 2 }],
+    heading: HeadingLevel.HEADING_2, keepNext: true, before, after: 25,
+    tabStops: [{ type: TabStopType.RIGHT, position: textWidth }],
   });
 }
 
-function bullet(...children) {
-  return para(children, { after: 70, numbering: { reference: 'resume', level: 0 } });
+// A bold lead-in lets a recruiter find each strength without reading the sentence.
+function bullet(lead, text) {
+  const children = lead ? [strong(lead + ': '), run(text)] : [run(text)];
+  return para(children, { after: 40, line: 247, numbering: { reference: 'resume', level: 0 } });
 }
 
-function detail(title, text) {
+function skill(title, text) {
   return para([strong(title), run('\t' + text)], {
-    after: 58, tabStops: [{ type: TabStopType.LEFT, position: 2360 }],
+    after: 22, indent: { left: 1980, hanging: 1980 },
+    tabStops: [{ type: TabStopType.LEFT, position: 1980 }],
   });
 }
 
 function buildResume() {
+  const [summaryLead, ...summaryRest] = resume.summary.split(': ');
   return new Document({
     creator: author, lastModifiedBy: author, title: author + ' - ' + role,
-    subject: 'Healthcare QA automation, HL7 FHIR APIs, Kafka, Change Data Capture and performance testing',
+    subject: 'API and Kafka event-driven testing, CI/CD, AI-assisted testing and performance testing',
+    keywords: 'QA Automation Lead, SDET, API testing, REST Assured, HL7 FHIR, Apache Kafka, CDC, CI/CD, Jenkins, AI testing, red teaming, JMeter',
     styles: {
       default: {
-        document: { run: { font, size: 21, color: ink, language: { value: 'en-US' } } },
-        title: { run: { font, bold: true, size: 51, color: navy } },
-        heading1: { run: { font, color: blue, bold: true, size: 21 }, paragraph: { outlineLevel: 0 } },
-        heading2: { run: { font, color: navy, bold: false, size: 22 }, paragraph: { outlineLevel: 1 } },
+        document: { run: { font, size: bodySize, color: ink, language: { value: 'en-US' } } },
+        title: { run: { font, bold: true, size: 50, color: navy } },
+        heading1: { run: { font, color: accent, bold: true, size: 20 }, paragraph: { outlineLevel: 0 } },
+        heading2: { run: { font, color: navy, bold: false, size: 20 }, paragraph: { outlineLevel: 1 } },
       },
-      paragraphStyles: [{ id: 'Normal', name: 'Normal', quickFormat: true, run: { font, size: 21, color: ink } }],
+      paragraphStyles: [{ id: 'Normal', name: 'Normal', quickFormat: true, run: { font, size: bodySize, color: ink } }],
     },
     numbering: { config: [{
       reference: 'resume',
       levels: [{
         level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT,
         style: {
-          paragraph: { indent: { left: 280, hanging: 265 } },
-          run: { font, size: 19, color: blue },
+          paragraph: { indent: { left: 250, hanging: 210 } },
+          run: { font, size: bodySize, color: accent },
         },
       }],
     }] },
     sections: [{
       properties: { page: {
         size: { width: pageWidth, height: 15840 },
-        margin: { top: 730, bottom: 720, left: inset, right: inset },
+        margin: { top: 500, bottom: 400, left: side, right: side },
       } },
       children: [
-        para([run(author, { characterSpacing: -9 })], { heading: HeadingLevel.TITLE, line: 247 }),
-        para([run(role, { bold: true, size: 29, color: blue })], { before: 28, after: 92 }),
-        para([
-          run('Mérida, Mexico     ', { size: 20, color: muted }),
-          link('+52 999 338 0373', 'tel:+529993380373'), run('     '),
-          link('emanuel2464@gmail.com', 'mailto:emanuel2464@gmail.com'), run('     '),
-          link('LinkedIn', 'https://www.linkedin.com/in/emmanuel-gonzalez-lopez-6614ba58/'), run('     '),
-          link('GitHub', 'https://github.com/Alucardo18'), run('     '),
-          link('Portfolio', portfolio),
+        band([run(author, { bold: true, size: 50, color: white })], { heading: HeadingLevel.TITLE }),
+        band([run(role, { bold: true, size: 29, color: mint })], { before: 20 }),
+        band([run(resume.focus, { size: 19, color: 'E3EAF6' })], { before: 35, after: 90 }),
+        band([
+          run(contacts.location, { size: 17, color: 'C7D2E4' }), separator(),
+          contact(contacts.phone.label, contacts.phone.url), separator(),
+          contact(contacts.email.label, contacts.email.url),
         ]),
-        para([
-          strong('11+ years in healthcare QA'), run(' focused on backend API automation with Java and HL7 FHIR, data streaming with Apache Kafka and performance testing for microservices.'),
-        ], { before: 154, line: 275 }),
+        band([
+          contact(contacts.linkedin.label, contacts.linkedin.url), separator(),
+          contact(contacts.github.label, contacts.github.url), separator(),
+          contact('Portfolio & live QA labs', contacts.portfolio.url, { color: mint, bold: true }),
+        ], { before: 25 }),
+
+        para([strong(summaryLead + ': '), run(summaryRest.join(': '))], { before: 210, after: 130, line: 262 }),
+
+        highlights(resume.highlights),
 
         section('Professional experience'),
-        job('Motivus', 'QA Automation Engineer & SDET', 'Sep 2015 - Present'),
-        para([
-          run('Client   ', { bold: true, color: blue }),
-          run(client || 'U.S. healthcare and pharmacy benefits organization'),
-        ], { after: 78, keepNext: true }),
-        bullet(run('Lead '), strong('HL7 FHIR API automation'), run(' with Java and REST Assured for Observation, MedicationStatement, MedicationAdministration and AllergyIntolerance resources.')),
-        bullet(run('Built a '), strong('Java and Cucumber automation framework'), run(' to run regression tests with Maven in Jenkins.')),
-        bullet(run('Contribute to '), strong('regression strategy'), run(', sprint planning and code reviews with distributed teams.')),
-        bullet(run('Test pharmacogenetics APIs and verify healthcare claims and billing workflows.')),
-        bullet(run('Trace '), strong('Change Data Capture (CDC)'), run(' events through Kafka during migrations from legacy systems to microservices. Verify how transformers map source fields to downstream records.')),
-        bullet(run('Prepare test data and compare API responses with '), strong('PostgreSQL and MongoDB'), run(' records.')),
-        bullet(run('Run '), strong('load and stress tests'), run(' with Apache JMeter to identify slowdowns and errors as API traffic rises.')),
-        bullet(run('Extend REST API and browser tests with Python, pytest and Playwright.')),
-        bullet(run('Automated OAuth 1.0 API tests with Spring Boot and login tests with Selenium WebDriver.')),
-        job('CENACE', 'Technical Support Engineer', '2014 - 2015', 92),
-        bullet(run('Built a web app to monitor and control data center temperatures for Mexico’s national grid operator.')),
+        ...resume.jobs.flatMap((item, index) => [
+          job(item.company, item.title, item.dates, index ? 70 : 0),
+          ...(item.client ? [para([
+            run('Client: ', { bold: true, color: accent, size: 18 }),
+            run(item.client, { size: 18, color: muted }),
+          ], { after: 55, keepNext: true })] : []),
+          ...item.bullets.map(([lead, text]) => bullet(lead, text)),
+        ]),
 
-        section('AI testing and development'),
-        bullet(run('Conduct '), strong('AI red teaming'), run(' to test defenses against prompt injection, data leaks and unauthorized tool calls.')),
-        bullet(run('Validate Model Context Protocol (MCP) tool calls against their schemas. Evaluate whether LLM answers in RAG systems are relevant and supported by the retrieved sources.')),
-        bullet(run('Use AI coding assistants to draft tests, refactor automation code and investigate CI failures.')),
+        section('AI-assisted testing and LLM quality'),
+        ...resume.ai.map(([lead, text]) => bullet(lead, text)),
 
         section('Technical skills'),
-        detail('Testing & data', 'JUnit, TestNG, Cucumber (BDD), pytest, Postman, SoapUI, SQL, PL/SQL'),
-        detail('CI/CD & cloud', 'GitHub Actions, Jenkins, Maven, JFrog Artifactory, Cloudflare Pages, D1, PCF'),
-        detail('AI tools & harnesses', 'Claude Code, GitHub Copilot, Cursor, OpenAI Codex, Antigravity, Hermes Agent'),
+        ...resume.skills.map(([title, items]) => skill(title, items.join(', '))),
 
-        section('Independent projects'),
+        section('Projects and live demos'),
         para([
-          strong('Interactive QA demos'), run('   '),
-          link('FHIR data integrity', portfolio + '#fhir-demo', 21, true), run('   ·   '),
-          link('Payment API regression', portfolio + '#interactive-demo', 21, true), run('   ·   '),
-          link('AI response checks', portfolio + '#ai-quality-stack', 21, true),
-        ], { after: 56 }),
-        para([
-          link('Somnera', 'https://somnera.emanuel2464.workers.dev/', 21, true),
-          run('   Published a snore tracker for iPhone and Apple Watch on the '),
-          link('App Store', 'https://apps.apple.com/us/app/somnera-snore-detector/id6780659696', 21),
-          run('. Used XCTest to compare audio segments selected in real time with those selected from full recordings.'),
-        ], { after: 56 }),
-        para([
-          link('The Legend of Tzukan', 'https://www.obsidianheartstudio.com/', 21, true),
-          run('   Built a Godot RPG for iOS and Android. Tested recovery from interrupted saves.'),
-        ], { after: 56 }),
-        para([
-          strong('Websites'), run('   Built and deployed a 3D gate configurator for '),
-          link('ARDEA', 'https://somosardea.com.mx/', 21, true),
-          run(' and a portfolio for '),
-          link('Grupo Arias', 'https://grupo-arias-web.pages.dev/', 21, true), run('.'),
-        ], { after: 56 }),
+          strong('Live QA labs: '),
+          ...resume.labs.flatMap((lab, index) => [
+            ...(index ? [run('  ·  ')] : []),
+            link(lab.label, lab.url),
+          ]),
+        ], { after: 30 }),
+        ...resume.projects.map(parts => para(parts.map(part => {
+          if (typeof part === 'string') return run(part);
+          if (!part.url) return strong(part.label);
+          return link(part.label, part.url, { bold: Boolean(part.strong) });
+        }), { after: 30 })),
 
         section('Education and languages'),
-        para([strong('B.Sc. in Electronics Engineering'), run('   Instituto Tecnológico de Mérida, 2014')], { after: 38 }),
-        para([run('Spanish (native) and English (professional working proficiency)')]),
+        para([
+          strong(resume.education.degree),
+          run(', ' + resume.education.school + ', ' + resume.education.year),
+        ], { after: 25 }),
+        para([
+          strong('Languages: '),
+          run(resume.languages.map(([language, level]) => language + ' (' + level + ')').join(', ')),
+        ]),
       ],
     }],
   });
